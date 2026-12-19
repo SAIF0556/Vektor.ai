@@ -79,7 +79,7 @@ From the repo root:
 - **Effort:** small
 
 ### W-5 · medium · submission — Replace the old submission kit
-- **Status:** Done 2026-12-19 (old kit at `docs/archive/SUBMISSION-infer-a-thon.md`, new `SUBMISSION.md`, deck outline updated). `AGENTS.md:4` left for the owner (D-4).
+- **Status:** Done 2026-12-19 (old kit at `docs/archive/SUBMISSION-infer-a-thon.md`, new `SUBMISSION.md`, deck outline updated). `AGENTS.md:4` updated at the owner's request (D-4).
 - **Where:** `SUBMISSION.md:1-30` (Infer-a-thon fields), `:57`, `:108-121` ("How does your project use Superlinked SIE?"), `:217`, `:230`, `:304`; `AGENTS.md:4` ("Hackathon: Infer-a-thon Track 1, due 7 Dec 2026"); `docs/deck/outline.md:6`; `docs/media/demo-script.md:24,42`.
 - **Problem:** These name the previous event, its track and its deadline. `SUBMISSION.md` is a form-answer kit for that event.
 - **Impact:** Stale or wrong claims in the repo that judges will read.
@@ -89,7 +89,7 @@ From the repo root:
 - **Effort:** small
 
 ### W-6 · medium · submission — Re-cut the 2-3 minute demo video
-- **Status:** Planned (owner records).
+- **Status:** Script done 2026-12-19 (`docs/media/demo-script-future-agi.md`); owner records after the live Future AGI run.
 - **Where:** existing video `docs/media/gaadidesk-demo.mp4` (about 3 minutes, narration says "Every model call here is a live call to Superlinked's SIE", `docs/media/gaadidesk-demo.srt`); script `docs/media/demo-script.md`; recorder state under `docs/media/state/` (git-ignored).
 - **Problem:** The existing cut targets the other judges. The guide wants 2-3 minutes showing the agent live, plus the Future AGI trace of one full run, the evals with scores, and the fix.
 - **Fix:** Update the script: problem (20 s), live run of 3 demo cases (D-cases in `samples/demo.json`: a how-to, a bug ticket, a held invoice) (70 s), the Future AGI trace of one run step by step (25 s), eval scores (20 s), the defect found and fixed (25 s), the hallucination story (10 s). Record from a real `make dev` run with live SIE. Keep PII masked in anything on screen. This step needs the owner's machine and keys.
@@ -118,7 +118,7 @@ From the repo root:
 | D-1 | Does the event's rules allow a project started before the build window (starts 20 Dec)? The guide says "Build any agent" but also "during the build" for tracing. | Ask organisers on the hackathon channel; or disclose in the README that the base system pre-dates the event and the Future AGI layer, evals and fixes were built during it | Do both: ask, and disclose. Do not hide the history; the git log shows it. |
 | D-2 | Use the held-out set in the Future AGI eval run? | Report-only run; or development set only | Dev set for fixes, held-out for report-only (see Brief). |
 | D-3 | Keep or drop the old-event files and the "Superlinked has permission to republish" line? | Archive; delete; keep line | Archive the kit, drop the line unless the owner wants the permission to stay. |
-| D-4 | `AGENTS.md` is a project instruction file; update its hackathon line? | Yes; leave | Yes, after the owner confirms. |
+| D-4 | `AGENTS.md` is a project instruction file; update its hackathon line? | Yes; leave | Done 2026-12-19 at the owner's request. |
 | D-5 | Is a live SIE key available through 7 Jan for the demo and eval runs? Cold models can take 60-140 s. | Yes; no (use fake mode, weaker for "works live") | Needs yes; the "works live" criterion is 25%. |
 | D-6 | What is `index3.html`? Untracked, unexplained. | Delete; ignore; include | Owner to say. |
 
