@@ -1,5 +1,7 @@
 # GaadiDesk demo: script and timeline
 
+> Note: this is the script of the original recording (9 Dec 2026), made before the Future AGI Hacks submission. A new 2-3 minute script for that event, showing the Future AGI trace, the eval scores and the fix, is planned. The narration below is unchanged.
+
 Recorded 2026-12-09T00:56:43+05:30 with `uv run python scripts/record_demo.py --out docs/media --keep-state --warmup` (live SIE calls). Video: `gaadidesk-demo.mp4`, 2:58. The chat and dashboard are the real stack; long waits between messages are compressed (raw 11:31). Captions and narration were written after the run from its decision records, so they say only what happened.
 
 ## Chapters (paste into the video description)

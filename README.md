@@ -1,11 +1,82 @@
-# GaadiDesk: WhatsApp support triage for a fleet portal
+# GaadiDesk: a WhatsApp support-triage agent that says "no match" instead of guessing
 
-**Workflow:** Field agents report Fleet Portal problems in a WhatsApp group; GaadiDesk decides "bug or how-to?", finds the vehicle or driver, and routes the issue to the owning tech pod.
-**Input:** Hinglish, Hindi (Devanagari) and English messages as text, screenshots, PDFs (RC, invoices) and voice notes, usually quoting a plate like MH01EW6115 or a driver-partner ID.
-**Action:** Extracts and matches the ID to the portal with a confidence score (or says "no match" and asks), answers how-to questions from cited SOPs, raises or de-duplicates a ticket for the right pod with evidence, holds anything that moves money or writes to the portal for an ops approver, and checks every reply with a guard model before it is sent.
-**Proof:** On a blind 40-message held-out set, run once: 80.0% (32/40) correct action, with 0 actions on a plate or ID that is not in the portal, 0 promises sent and 0 money or portal writes left unheld. One LLM call deciding alone scored 85.0% (34/40) but acted on 5 IDs that do not exist and wrote 4 promises; each of our 8 misses asked a question or handed the case to ops. Development set (60 messages, tuned on): 55/60 on the final code. About 296 SIE credits per message; every message emits a JSON decision record and an SIE trace (`eval/results/holdout/`, `docs/eval.md`).
+## The problem and the user
 
-Superlinked has permission to republish this project as an example.
+The fleet company runs a Fleet Portal for its vehicles and driver-partners. Its field agents report portal problems in one WhatsApp group, in Hinglish, Hindi (Devanagari) and English, as text, screenshots, PDFs (RC, invoices) and voice notes. Most messages quote a plate like `MH01EW6115` or a driver-partner ID, often mistyped or blurred. Today a person in ops reads every message, decides "bug or how-to?", finds the vehicle in the portal and forwards the issue to the tech pod that owns it. Slow replies leave a vehicle off the road or a driver without work while the agent waits. Wrong replies are worse: a ticket on the wrong vehicle, an answer that invents a step, or a promise ("ho jayega", "it will be done") that nobody made.
+
+GaadiDesk does that triage. All data in this repo is synthetic.
+
+## Track
+
+Future AGI Hacks (Geek Room x Future AGI), **Track 04: Customer support and experience**. Submission kit: [`SUBMISSION.md`](SUBMISSION.md).
+
+## What the agent does on its own, and what needs a person
+
+On its own:
+
+- reads text, screenshots (OCR), PDFs and voice notes; detects the language; masks Aadhaar, PAN, driving-licence, phone and bank numbers;
+- finds the vehicle or driver in Fleet Portal with a confidence score, or says "no match" and asks;
+- decides bug, how-to or unclear, and which module and pod it belongs to;
+- answers how-to questions from the SOPs, citing the source;
+- raises a ticket for the owning pod with the evidence, and merges repeat reports into the open ticket;
+- asks one clarifying question when something is missing;
+- checks every outgoing message with a guard before it is sent, and replies in the sender's language and script.
+
+Needs a person:
+
+- anything that moves money or writes to the portal (approve an invoice, reassign or deactivate a vehicle or driver): held for a listed approver, executed once after approval;
+- fixing a real portal bug: the owning tech pod gets the ticket;
+- cases the agent cannot answer safely: no SOP passage scores high enough, or the guard blocks the draft. These go to ops with a fixed "passed to the ops team" reply.
+
+## Stack
+
+Python 3.12, FastAPI, Pydantic v2, httpx, SQLite (sqlite3, no ORM), uv, pytest. Models are hosted on Superlinked SIE (table under "SIE models used" below): Whisper, LightOnOCR, docling, GLiNER2, GLiNER2.5-Decide, bge-m3, Qwen3-Reranker-4B, the Qwen3.8-27B planner, Qwen3Guard and `superlinked/pii-redact`. Tracing and evals: Future AGI traceAI and ai-evaluation. WhatsApp Cloud API message shapes through a local simulator; a mock Fleet Portal and ticketing service.
+
+## How GaadiDesk avoids hallucinating
+
+GaadiDesk lets the language model propose and makes code decide. Every plate or driver ID is matched against the Fleet Portal with a confidence score; below the threshold the matcher returns `no_match` or `ambiguous` and the agent asks the sender, so it never acts on a guessed vehicle. A declarative rule table (`config/rules.yaml`, R00-R16) checks the planner's proposal against the evidence and the portal state, and can override it, hold it or turn it into a question. How-to answers come only from retrieved SOP passages and cite them. Every outgoing message passes a reply guard (Qwen3Guard plus our own language, PII, promise, ID-echo and grounding checks), which fails an answer that names an SOP it did not cite or a number that is not in the cited text or the evidence. A guard error or an empty verdict counts as a failure: the agent sends a fixed safe template and hands the case to ops. Anything that moves money or writes to the portal is held for a listed approver and is never executed by the model. On a blind 40-message held-out set, run once, the full system acted on 0 plates or IDs that are not in the portal and sent 0 promises, against 5 and 4 for one LLM call deciding alone. That single call picked the labelled action slightly more often (85.0% against our 80.0%), but each of our 8 misses asked a question or handed the case to ops. A Future AGI faithfulness eval of the replies scored [[FI: faithfulness pass rate on the development set]].
+
+Sources: [`eval/results/holdout/baseline_llm.md`](eval/results/holdout/baseline_llm.md) and [`eval/results/holdout/report.md`](eval/results/holdout/report.md). The full comparison is under "Results" below.
+
+## Tracing and evals with Future AGI
+
+Tracing is optional and fails open: without Future AGI keys, or if the exporter fails, the agent runs exactly as before. Spans carry PII-masked text only.
+
+- **One full run, step by step.** [[FI: screenshot of one incident's trace, e.g. demo case D1: ingest, match, classify, SOP search, planner, rules, guard, send]]
+- **Evals on a small test set.** [[FI: eval names, test set (60-message development set), score table]]
+
+  | Eval | Test set | Score |
+  |---|---|---|
+  | [[FI: eval name]] | [[FI: set and size]] | [[FI: score]] |
+
+- **One thing fixed because a trace or eval showed it was wrong.** [[FI: what the trace or eval showed, the change, before and after scores, links to both screenshots]]
+
+The blind held-out set was run once on 9 Dec 2026 and is not used for tuning; fixes are made and measured on the development set.
+
+## Setup
+
+Needs Python 3.12+ and [uv](https://docs.astral.sh/uv/). No WhatsApp account is needed: a bundled simulator speaks the Cloud API shapes. ffmpeg is optional (voice-note fallback).
+
+Offline, no keys and no network:
+
+```bash
+uv sync
+make seed             # seed the mock Fleet Portal and ticketing service
+make check            # ruff + pytest contract, unit and golden suites with SIE_FAKE=1
+```
+
+Live, with real model calls (needs a Superlinked SIE API key, US region; spends credits):
+
+```bash
+cp .env.example .env  # set SIE_API_KEY; optional: FI_API_KEY and FI_SECRET_KEY for Future AGI tracing
+make warmup           # wake the SIE models; the first call to a cold model can take over a minute
+make dev              # mocks :8100, WhatsApp simulator :8090, agent :8000 (Ctrl-C stops all three)
+make replay           # in a second terminal: replays demo cases D1-D9, one OK / DIFF line per incident
+```
+
+Then open http://localhost:8000/ui (chat mirror, trace per incident, decision JSON, approvals inbox, ticket board) and http://localhost:8090 (the WhatsApp simulator, where you can type your own messages). Keys go in `.env` only; `.env` is git-ignored. `make help` lists every target.
+
+How it works, for newcomers: [`docs/learn/how-gaadidesk-works.md`](docs/learn/how-gaadidesk-works.md).
 
 ## Demo
 
@@ -33,7 +104,7 @@ The LLM never decides alone: matching, thresholds, risk tiers, dedupe and approv
 
 ## SIE models used
 
-SIE does the work at eleven points. Every call goes through one wrapper (`app/sie/client.py`) that logs model, method, latency, request id and credits to the trace shown in the UI (`GET /api/sie/ledger` aggregates it).
+SIE does the work at ten points on the production path; an eleventh model (`tencent/Hy-MT2-1.8B`) ran in one ablation arm only. Every call goes through one wrapper (`app/sie/client.py`) that logs model, method, latency, request id and credits to the trace shown in the UI (`GET /api/sie/ledger` aggregates it).
 
 <!-- models:start -->
 | Role | Model | SIE call | Used in | If it fails |
@@ -115,7 +186,9 @@ Development numbers are optimistic; read them with the caveats below. Full table
 - Approve and reject in the ops console, and `/media`, need `OPS_TOKEN` (header `X-Ops-Token`); the public default is refused. Set it in `.env` and restart the agent.
 - Every outgoing text goes through the guard (Qwen3Guard plus language, PII, promise, ID-echo and grounding checks), including approval results and the fail-safe notice; a guard error fails closed. PII (Aadhaar, PAN, DL, phone, bank) is masked before logs, tickets and exports.
 
-## Run it
+## Run it without Make
+
+The same steps as "Setup" above, plus the eval, as plain commands:
 
 ```bash
 uv sync

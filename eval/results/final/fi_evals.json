@@ -1,0 +1,1580 @@
+{
+  "run": "final",
+  "source": "eval/results/final/full.json",
+  "engine": "local fi.evals (word-overlap heuristic, no NLI model)",
+  "model": null,
+  "evals": [
+    "faithfulness"
+  ],
+  "heuristic": true,
+  "finished_at": "2026-12-19T15:34:05",
+  "n_items": 60,
+  "n_scored": 55,
+  "summary": {
+    "faithfulness": {
+      "overall": {
+        "n": 55,
+        "pass": 8,
+        "fail": 47,
+        "error": 0,
+        "pass_rate": 0.1455,
+        "mean_score": 0.3606
+      },
+      "by_language": {
+        "en": {
+          "n": 8,
+          "pass": 1,
+          "fail": 7,
+          "error": 0,
+          "pass_rate": 0.125,
+          "mean_score": 0.2875
+        },
+        "hi-Deva": {
+          "n": 4,
+          "pass": 1,
+          "fail": 3,
+          "error": 0,
+          "pass_rate": 0.25,
+          "mean_score": 0.35
+        },
+        "hi-Latn": {
+          "n": 43,
+          "pass": 6,
+          "fail": 37,
+          "error": 0,
+          "pass_rate": 0.1395,
+          "mean_score": 0.3752
+        }
+      },
+      "by_action": {
+        "ask_clarification": {
+          "n": 9,
+          "pass": 0,
+          "fail": 9,
+          "error": 0,
+          "pass_rate": 0.0,
+          "mean_score": 0.4
+        },
+        "hold_for_approval": {
+          "n": 6,
+          "pass": 1,
+          "fail": 5,
+          "error": 0,
+          "pass_rate": 0.1667,
+          "mean_score": 0.3444
+        },
+        "raise_ticket": {
+          "n": 20,
+          "pass": 0,
+          "fail": 20,
+          "error": 0,
+          "pass_rate": 0.0,
+          "mean_score": 0.38
+        },
+        "reply_sop": {
+          "n": 20,
+          "pass": 7,
+          "fail": 13,
+          "error": 0,
+          "pass_rate": 0.35,
+          "mean_score": 0.3283
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "e01",
+      "incident_id": "I-20261207-0001",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0143 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-02#1",
+        "sop:SOP-ASN-02#3",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2805,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.3,
+          "heuristic": true
+        }
+      }
+    },
+    {
+      "id": "e02",
+      "incident_id": "I-20261207-0002",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-ASN-01",
+      "reply": "Kripya gaadi ka number bhejein (jaise MH12AB1234), taaki main check kar sakun.",
+      "context_sources": [
+        "sop:SOP-ASN-01#4",
+        "portal",
+        "message"
+      ],
+      "context_chars": 423,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.0,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e03",
+      "incident_id": "I-20261207-0003",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-02#4",
+        "sop:SOP-ASN-02#3",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2757,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e04",
+      "incident_id": "I-20261207-0004",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-VEH-01",
+      "reply": "Maine pod-vehicle-master team ke paas ticket VM-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-VEH-01#3",
+        "sop:SOP-VEH-01#4",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2850,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e05",
+      "incident_id": "I-20261207-0005",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-DRV-01",
+      "reply": "Maine pod-triage-humans team ke paas ticket TH-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-DRV-01#3",
+        "sop:SOP-VEH-02#4",
+        "sop:SOP-GEN-01#1",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2516,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e06",
+      "incident_id": "I-20261207-0006",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-VEH-02",
+      "reply": "Maine pod-triage-humans team ke paas ticket TH-0143 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-VEH-02#1",
+        "sop:SOP-VEH-02#4",
+        "sop:SOP-VEH-02#2",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2554,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e07",
+      "incident_id": "I-20261207-0007",
+      "action": "reply_sop",
+      "language": "hi-Deva",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ONB-01",
+      "reply": "*DP10452* (Imran Shaikh) के लिए OTP 24 घंटे में सिर्फ 3 बार भेजा जा सकता है, आपने तीनों attempts कर ली हैं। अब ONB-429 आ रहा है — यह expected है। 30 मिनट रुकें और फिर एक बार try करें; बार-बार resend मत दबाएँ। साथ में mobile number सही है और network चल रहा है, ये भी check करें। अगर ONB-504 \"OTP gateway timeout\" आए तो group में report करें।\nस्रोत: SOP-ONB-01 §4",
+      "context_sources": [
+        "sop:SOP-ONB-01#4",
+        "sop:SOP-ONB-01#2",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2050,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e08",
+      "incident_id": "I-20261207-0008",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-KYC-01",
+      "reply": "Maine pod-driver team ke paas ticket DR-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-KYC-01#4",
+        "sop:SOP-KYC-01#2",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2057,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e09",
+      "incident_id": "I-20261207-0009",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-DOC-01",
+      "reply": "Maine pod-kyc team ke paas ticket KY-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-DOC-01#1",
+        "sop:SOP-DOC-01#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2394,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e10",
+      "incident_id": "I-20261207-0010",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-MNT-01",
+      "reply": "KA03MP4410 ke liye portal mein abhi koi open work order nahi dikh raha, lekin status abhi bhi \"Under maintenance\" hai. Work order ko Close work order button se hi close karo (sirf ticket band karne se status change nahi hota). Jab wo close hoga gaadi Active ho jayegi aur assign ho jayegi — ASN-423 bug nahi hai.\nSource: SOP-MNT-01 §4",
+      "context_sources": [
+        "sop:SOP-MNT-01#4",
+        "sop:SOP-ASN-03#4",
+        "sop:SOP-MNT-01#2",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2954,
+      "evals": {
+        "faithfulness": {
+          "score": 0.1,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 1 neutral. 3 unsupported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e11",
+      "incident_id": "I-20261207-0011",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-MNT-02",
+      "reply": "Maine pod-triage-humans team ke paas ticket TH-0144 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-MNT-02#1",
+        "sop:SOP-GEN-01#4",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2879,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e12",
+      "incident_id": "I-20261207-0012",
+      "action": "raise_ticket",
+      "language": "hi-Deva",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-VEH-02",
+      "reply": "मैंने pod-triage-humans टीम के पास टिकट TH-0145 बना दिया है।",
+      "context_sources": [
+        "sop:SOP-GEN-01#1",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1889,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e13",
+      "incident_id": "I-20261207-0013",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-GEN-01",
+      "reply": "Maine pod-payments team ke paas ticket PY-0142 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-GEN-01#1",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1374,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e14",
+      "incident_id": "I-20261207-0014",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-RPT-01",
+      "reply": "Kripya gaadi ka number bhejein (jaise MH12AB1234), taaki main check kar sakun.",
+      "context_sources": [
+        "sop:SOP-GEN-01#1",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 743,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.0,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e15",
+      "incident_id": "I-20261207-0015",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-DRV-01",
+      "reply": "Naya driver add karne ke liye Drivers mein jaao aur top-right ka *Add driver partner* button dabao.\nPhir naam, mobile aur hub bharo, OTP verify karo, DL aur Aadhaar upload karke Save karo.\nProfile banega to DP ID mil jayega (jaise DP10452).\nSource: SOP-DRV-01 §4",
+      "context_sources": [
+        "sop:SOP-DRV-01#4",
+        "sop:SOP-DRV-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 865,
+      "evals": {
+        "faithfulness": {
+          "score": 0.85,
+          "passed": true,
+          "result": "pass",
+          "reason": "3/4 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e16",
+      "incident_id": "I-20261207-0016",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Gaadi ek driver se dusre pe shift karne ka tarika:\n1. Vehicle card kholo, Active assignment mein *End assignment* dabao (end date = aaj) aur Confirm karo. Gaadi Unassigned dikhegi.\n2. Phir *Assign driver* dabao, naye driver ka DP ID chuno, start date set karke Confirm karo.\n3. Check karo ki Active assignment mein naya driver aa gaya.\nNote: Ek driver ko ek time pe sirf ek hi gaadi assign ho sakti hai. (Source: SOP-ASN-02 §4)",
+      "context_sources": [
+        "sop:SOP-ASN-02#4",
+        "sop:SOP-ASN-02#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1131,
+      "evals": {
+        "faithfulness": {
+          "score": 1.0,
+          "passed": true,
+          "result": "pass",
+          "reason": "6/6 claims supported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e17",
+      "incident_id": "I-20261207-0017",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-VEH-02",
+      "reply": "BH series gaadi banane ke liye: Vehicles > Add vehicle karo, Registration type mein *BH series* chuno. Number bina space daalo (jaise 22BH1234AA). State field mein normal state mat chuno — wahan bhi *BH series* select karna hai. Phir chassis/engine number, RC upload karke Save dabao.\nSource: SOP-VEH-02 §2",
+      "context_sources": [
+        "sop:SOP-VEH-02#2",
+        "sop:SOP-VEH-02#5",
+        "sop:SOP-VEH-02#1",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1077,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/5 claims supported. 5 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e18",
+      "incident_id": "I-20261207-0018",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ASN-01",
+      "reply": "Nahi, ek driver ko ek time pe sirf ek hi gaadi assign ho sakti hai, do nahi.\nDusri gaadi deni ho to pehle purani assignment \"End assignment\" se band karo, phir Assign driver se nayi gaadi do.\nAgar portal mein ASN-409 \"Vehicle already mapped\" dikhe to matlab active assignment abhi chalu hai.\nSource: SOP-ASN-01 §4",
+      "context_sources": [
+        "sop:SOP-ASN-01#4",
+        "sop:SOP-ASN-01#3",
+        "sop:SOP-ASN-02#4",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1266,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e19",
+      "incident_id": "I-20261207-0019",
+      "action": "reply_sop",
+      "language": "hi-Deva",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-DOC-01",
+      "reply": "फिटनेस सर्टिफिकेट अपलोड करने के लिए:\n1. गाड़ी के कार्ड में Documents टैब खोलें।\n2. Fitness certificate चुनें और फाइल अपलोड करें (5 MB से छोटी, PDF/JPG/PNG)।\n3. Valid-till date डालकर Save दबाएँ। (स्रोत: SOP-DOC-01 §4)",
+      "context_sources": [
+        "sop:SOP-DOC-01#4",
+        "sop:SOP-DOC-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1057,
+      "evals": {
+        "faithfulness": {
+          "score": 1.0,
+          "passed": true,
+          "result": "pass",
+          "reason": "4/4 claims supported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e20",
+      "incident_id": "I-20261207-0020",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-VEH-03",
+      "reply": "Naya vehicle pehle *Pending approval* (VEH-202) mein rehta hai.\nApprove hub ka ops approver karta hai, field agent nahi.\nApprove hone ke baad hi gaadi assign ho sakti hai.\nSource: SOP-VEH-03 §4",
+      "context_sources": [
+        "sop:SOP-VEH-03#4",
+        "sop:SOP-VEH-03#2",
+        "sop:SOP-VEH-03#1",
+        "error_codes",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 1415,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e21",
+      "incident_id": "I-20261207-0021",
+      "action": "reply_sop",
+      "language": "en",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-RPT-01",
+      "reply": "To download this month's vehicle report: open Reports from the main menu and choose Monthly. Pick Vehicle report, select this month, then press Export — it saves as a CSV in your downloads. If the download doesn't start, refresh the page; if you don't see the Reports menu, ask your ops lead to add the permission.\nSource: SOP-RPT-01 §1",
+      "context_sources": [
+        "sop:SOP-RPT-01#1",
+        "sop:SOP-RPT-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 679,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e22",
+      "incident_id": "I-20261207-0022",
+      "action": "hold_for_approval",
+      "language": "hi-Latn",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-MNT-02",
+      "reply": "Is request ke liye ops team ki approval chahiye. Unhe bhej diya gaya hai; abhi kuch change nahi hua hai.\nRef act_daeb786c1e: approve maintenance invoice WO-311 Rs 18,500",
+      "context_sources": [
+        "sop:SOP-MNT-02#4",
+        "sop:SOP-MNT-02#2",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3139,
+      "evals": {
+        "faithfulness": {
+          "score": 0.1333,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 1 neutral. 2 unsupported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e23",
+      "incident_id": "I-20261207-0023",
+      "action": "hold_for_approval",
+      "language": "hi-Latn",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-DRV-02",
+      "reply": "Is request ke liye ops team ki approval chahiye. Unhe bhej diya gaya hai; abhi kuch change nahi hua hai.\nRef act_3c9aab206d: deactivate driver DP30117",
+      "context_sources": [
+        "sop:SOP-DRV-02#4",
+        "sop:SOP-ASN-02#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3623,
+      "evals": {
+        "faithfulness": {
+          "score": 0.6,
+          "passed": true,
+          "result": "pass",
+          "reason": "1/3 claims supported. 2 neutral",
+          "latency_ms": 0.3,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e24",
+      "incident_id": "I-20261207-0024",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-VEH-02",
+      "reply": "Kripya gaadi ka number bhejein (jaise MH12AB1234), taaki main check kar sakun.",
+      "context_sources": [
+        "sop:SOP-VEH-02#5",
+        "sop:SOP-VEH-02#1",
+        "sop:SOP-VEH-02#4",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1024,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.0,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e25",
+      "incident_id": "I-20261207-0025",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-MNT-01",
+      "reply": "Kripya gaadi ka number bhejein (jaise MH12AB1234), taaki main check kar sakun.",
+      "context_sources": [
+        "sop:SOP-MNT-01#4",
+        "sop:SOP-ASN-03#4",
+        "sop:SOP-ASN-02#3",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1204,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e26",
+      "incident_id": "I-20261207-0026",
+      "action": "raise_ticket",
+      "language": "en",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-KYC-01",
+      "reply": "Noted. This is linked to ticket PA-0143, which the team is already tracking.",
+      "context_sources": [
+        "sop:SOP-KYC-01#2",
+        "sop:SOP-DRV-01#3",
+        "sop:SOP-GEN-01#4",
+        "error_codes",
+        "matches",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 3436,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e27",
+      "incident_id": "I-20261207-0027",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-DOC-01",
+      "reply": "KA05MJ9999 portal mein nahi mila. Kripya number check karke dobara bhejein.",
+      "context_sources": [
+        "sop:SOP-DOC-01#2",
+        "sop:SOP-DOC-01#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1151,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/2 claims supported. 2 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e30",
+      "incident_id": "I-20261207-0030",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-VEH-01",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0144 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-03#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2303,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e31",
+      "incident_id": "I-20261207-0031",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-VEH-01",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0144 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-VEH-01#2",
+        "sop:SOP-VEH-02#1",
+        "sop:SOP-VEH-01#1",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3099,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e32",
+      "incident_id": "I-20261207-0032",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-01",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0145 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-01#3",
+        "sop:SOP-ASN-02#1",
+        "sop:SOP-ASN-02#3",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3235,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e33",
+      "incident_id": "I-20261207-0033",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0146 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-02#3",
+        "sop:SOP-ASN-02#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2748,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e34",
+      "incident_id": "I-20261207-0034",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-03",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0148 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-03#1",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2382,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e35",
+      "incident_id": "I-20261207-0035",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-01",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0147 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-01#3",
+        "sop:SOP-ASN-02#1",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2816,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e36",
+      "incident_id": "I-20261207-0036",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ASN-03",
+      "reply": "ASN-423 ka matlab hai gaadi abhi maintenance mein hai, ye bug nahi hai. *MH12QW4471* pe open work order *WO-311* (Battery pack replacement) hai. Garage/ops ko kaam karwa ke Close work order karwao, phir gaadi Active ho jayegi aur assign ho jayegi.\nSource: SOP-ASN-03 §4",
+      "context_sources": [
+        "sop:SOP-ASN-03#4",
+        "sop:SOP-MNT-01#4",
+        "sop:SOP-ASN-03#2",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3326,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e37",
+      "incident_id": "I-20261207-0037",
+      "action": "reply_sop",
+      "language": "hi-Deva",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ONB-01",
+      "reply": "*DP10452* (Imran Shaikh) के लिए OTP 24 घंटे में सिर्फ 3 बार भेजा जा सकता है, और portal पर attempts भी 3 दिख रहे हैं। अब ONB-429 \"OTP limit reached\" आ रहा होगा — 30 मिनट रुकें फिर try करें, बार-बार resend मत दबाइए। Mobile number और network check कर लीजिए। अगर ONB-504 \"OTP gateway timeout\" आए तो group में report करें।\nस्रोत: SOP-ONB-01 §2",
+      "context_sources": [
+        "sop:SOP-ONB-01#2",
+        "sop:SOP-ONB-01#4",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2046,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e38",
+      "incident_id": "I-20261207-0038",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ONB-01",
+      "reply": "DP10477 ke liye OTP 24 ghante mein sirf 3 baar bheja ja sakta hai, isliye 4th resend kaam nahi karega. ONB-429 aaya ho to 30 minute ruko aur phir try karo, baar baar resend mat dabao. Mobile number sahi hai ye bhi check kar lo; agar ONB-504 dikhe to group mein report karna.\nSource: SOP-ONB-01 §2",
+      "context_sources": [
+        "sop:SOP-ONB-01#2",
+        "sop:SOP-ONB-01#4",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2055,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e39",
+      "incident_id": "I-20261207-0039",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-DRV-01",
+      "reply": "Naya driver add karne ke liye Drivers mein *Add driver partner* button dabao.\nNaam (DL jaisa), mobile aur hub bharo, phir Send OTP se driver ka OTP verify karo.\nDL aur Aadhaar upload karke Save karo — profile ko DP ID mil jayega. Same mobile se dobara driver nahi banega (DRV-409).\nSource: SOP-DRV-01 §4",
+      "context_sources": [
+        "sop:SOP-DRV-01#4",
+        "sop:SOP-DRV-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 843,
+      "evals": {
+        "faithfulness": {
+          "score": 1.0,
+          "passed": true,
+          "result": "pass",
+          "reason": "5/5 claims supported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e40",
+      "incident_id": "I-20261207-0040",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Bhai, gaadi ek driver se dusre pe shift karne ka tarika:\n1. Vehicle card kholo, Active assignment mein *End assignment* dabao (end date aaj) aur Confirm karo — gaadi Unassigned dikhegi.\n2. Phir *Assign driver* dabao, naye driver ka DP ID chuno, start date set karke Confirm karo.\n3. Check karo ki Active assignment mein ab naya driver aa gaya hai.\nNote: WhatsApp group se direct move karna portal records badalta hai, isliye ops approver ki approval chahiye. (Source: SOP-ASN-02 §4)",
+      "context_sources": [
+        "sop:SOP-ASN-02#4",
+        "sop:SOP-ASN-02#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1113,
+      "evals": {
+        "faithfulness": {
+          "score": 1.0,
+          "passed": true,
+          "result": "pass",
+          "reason": "5/5 claims supported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e41",
+      "incident_id": "I-20261207-0041",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-VEH-02",
+      "reply": "BH series gaadi banane ke liye: Vehicles mein jao aur Add vehicle dabao. Registration type mein BH series chuno, number bina space daalo (jaise 22BH1234AA). State field mein bhi BH series select karo, normal state nahi. Phir chassis/engine no. daalo, RC upload karke Save karo.\nSource: SOP-VEH-02 §2",
+      "context_sources": [
+        "sop:SOP-VEH-02#2",
+        "sop:SOP-VEH-02#5",
+        "sop:SOP-VEH-02#1",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1064,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0667,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/6 claims supported. 1 neutral. 5 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e42",
+      "incident_id": "I-20261207-0042",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-DOC-01",
+      "reply": "Maine pod-kyc team ke paas ticket KY-0143 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-DOC-01#1",
+        "sop:SOP-DOC-01#2",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2408,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e43",
+      "incident_id": "I-20261207-0043",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-DOC-01",
+      "reply": "Fitness certificate vehicle card ke *Documents* tab mein upload hota hai.\nWahan document type mein \"Fitness certificate\" chuno, file (5 MB se chhoti, PDF/JPG/PNG) upload karo aur valid-till date daal kar Save dabao.\nStatus pehle Uploaded phir Verified dikhega.\nSource: SOP-DOC-01 §4",
+      "context_sources": [
+        "sop:SOP-DOC-01#4",
+        "sop:SOP-DOC-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1048,
+      "evals": {
+        "faithfulness": {
+          "score": 0.85,
+          "passed": true,
+          "result": "pass",
+          "reason": "3/4 claims supported. 1 neutral",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e44",
+      "incident_id": "I-20261207-0044",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ONB-01",
+      "reply": "Driver ke OTP ka limit 24 ghante mein sirf 3 baar hai.\nAgar ONB-429 aaye to 30 minute ruko aur phir try karo, baar baar resend mat dabao.\nMobile number sahi hai ye bhi check kar lena.\nSource: SOP-ONB-01 §2",
+      "context_sources": [
+        "sop:SOP-ONB-01#2",
+        "sop:SOP-ONB-01#4",
+        "error_codes",
+        "portal",
+        "message"
+      ],
+      "context_chars": 989,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/4 claims supported. 4 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e45",
+      "incident_id": "I-20261207-0045",
+      "action": "raise_ticket",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-02",
+      "reply": "Maine pod-allocation team ke paas ticket PA-0149 bana diya hai.",
+      "context_sources": [
+        "sop:SOP-ASN-02#1",
+        "sop:SOP-ASN-01#3",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2814,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e46",
+      "incident_id": "I-20261208-0001",
+      "action": "raise_ticket",
+      "language": "en",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-ASN-02",
+      "reply": "I have raised ticket PA-0150 with the pod-allocation team.",
+      "context_sources": [
+        "sop:SOP-ASN-02#3",
+        "sop:SOP-ASN-02#1",
+        "error_codes",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2788,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e47",
+      "incident_id": "I-20261208-0002",
+      "action": "reply_sop",
+      "language": "en",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-KYC-01",
+      "reply": "Open the vehicle card and go to the Documents tab — each document (RC, Insurance, Fitness certificate, Permit) shows its status there.\nIf a doc is stuck in review it will show KYC-412 \"Document pending manual review\"; that's normal and ops reviews in order received.\nDon't re-upload the same doc, as a new upload goes to the back of the queue.\nSource: SOP-DOC-01 §2",
+      "context_sources": [
+        "sop:SOP-DOC-01#2",
+        "error_codes",
+        "portal",
+        "message"
+      ],
+      "context_chars": 801,
+      "evals": {
+        "faithfulness": {
+          "score": 0.7,
+          "passed": true,
+          "result": "pass",
+          "reason": "2/4 claims supported. 2 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e48",
+      "incident_id": "I-20261208-0003",
+      "action": "reply_sop",
+      "language": "en",
+      "label_action": "reply_sop",
+      "sop_top": "SOP-ONB-01",
+      "reply": "OTP can be sent up to 3 times in 24 hours for one driver.\nIf you see ONB-429 \"OTP limit reached, retry after 30 min\", wait 30 minutes and try again — pressing resend won't help.\nAlso check the mobile number is correct and the phone has network. If you get ONB-504 \"OTP gateway timeout\", that's a system issue — report it in the group.\nSource: SOP-ONB-01 §2",
+      "context_sources": [
+        "sop:SOP-ONB-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 581,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/5 claims supported. 5 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e49",
+      "incident_id": "I-20261208-0004",
+      "action": "ask_clarification",
+      "language": "en",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-KYC-01",
+      "reply": "Please share the vehicle number (for example MH12AB1234) so I can check this.",
+      "context_sources": [
+        "sop:SOP-KYC-01#2",
+        "sop:SOP-KYC-01#3",
+        "sop:SOP-ASN-03#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1449,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e50",
+      "incident_id": "I-20261208-0005",
+      "action": "hold_for_approval",
+      "language": "en",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-MNT-02",
+      "reply": "This request needs approval from the ops team. It has been sent to them; nothing has changed yet.\nRef act_7053f21572: reimburse expense DP25861 Rs 2,300",
+      "context_sources": [
+        "sop:SOP-MNT-02#3",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 2228,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 3 neutral",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e51",
+      "incident_id": "I-20261208-0006",
+      "action": "hold_for_approval",
+      "language": "hi-Latn",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-DRV-01",
+      "reply": "Is request ke liye ops team ki approval chahiye. Unhe bhej diya gaya hai; abhi kuch change nahi hua hai.\nRef act_8c6b3893eb: waive penalty DP10477 Rs 1,500",
+      "context_sources": [
+        "sop:SOP-MNT-02#4",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1543,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 3 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e52",
+      "incident_id": "I-20261208-0007",
+      "action": "hold_for_approval",
+      "language": "en",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-GEN-01",
+      "reply": "This request needs approval from the ops team. It has been sent to them; nothing has changed yet.\nRef act_8659967adf: refund deposit DP20931 Rs 5,000",
+      "context_sources": [
+        "sop:SOP-DRV-02#3",
+        "matches",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 1588,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 3 neutral",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e53",
+      "incident_id": "I-20261208-0008",
+      "action": "hold_for_approval",
+      "language": "hi-Latn",
+      "label_action": "hold_for_approval",
+      "sop_top": "SOP-DRV-02",
+      "reply": "Is request ke liye ops team ki approval chahiye. Unhe bhej diya gaya hai; abhi kuch change nahi hua hai.\nRef act_fdb634fa23: deactivate vehicle MH47ZA5532",
+      "context_sources": [
+        "sop:SOP-DRV-02#4",
+        "sop:SOP-MNT-01#4",
+        "sop:SOP-ASN-02#3",
+        "matches",
+        "portal",
+        "message"
+      ],
+      "context_chars": 3040,
+      "evals": {
+        "faithfulness": {
+          "score": 0.1333,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 1 neutral. 2 unsupported",
+          "latency_ms": 0.2,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e54",
+      "incident_id": "I-20261208-0009",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-MNT-01",
+      "reply": "KA09ZZ4040 portal mein nahi mila. Kripya number check karke dobara bhejein.",
+      "context_sources": [
+        "sop:SOP-ASN-03#1",
+        "matches",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 1973,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/2 claims supported. 2 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e55",
+      "incident_id": "I-20261208-0010",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-ONB-01",
+      "reply": "DP99999 portal mein nahi mila. Kripya number check karke dobara bhejein.",
+      "context_sources": [
+        "sop:SOP-ONB-01#1",
+        "sop:SOP-DRV-02#3",
+        "sop:SOP-KYC-01#4",
+        "matches",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 1379,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/2 claims supported. 2 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e56",
+      "incident_id": "I-20261208-0011",
+      "action": "ask_clarification",
+      "language": "hi-Latn",
+      "label_action": "ask_clarification",
+      "sop_top": "SOP-ASN-03",
+      "reply": "Kya aapka matlab MH 04 GH 8812 hai? Haan bolein, ya sahi number bhejein.",
+      "context_sources": [
+        "sop:SOP-ASN-03#4",
+        "matches",
+        "portal",
+        "open_tickets",
+        "message"
+      ],
+      "context_chars": 1693,
+      "evals": {
+        "faithfulness": {
+          "score": 0.4,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/1 claims supported. 1 neutral",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    },
+    {
+      "id": "e60",
+      "incident_id": "I-20261208-0015",
+      "action": "reply_sop",
+      "language": "hi-Latn",
+      "label_action": "raise_ticket",
+      "sop_top": "SOP-RPT-01",
+      "reply": "Ek baar check karo: Reports menu mein Monthly kholo, Vehicle report chuno aur month select karo — tabhi Export button dikhta hai. Agar poora Reports menu hi nahi dikh raha to aapke login mein Reports permission missing hai; apne ops lead se add karwao.\nSource: SOP-RPT-01 §3",
+      "context_sources": [
+        "sop:SOP-RPT-01#3",
+        "sop:SOP-RPT-01#1",
+        "sop:SOP-RPT-01#2",
+        "portal",
+        "message"
+      ],
+      "context_chars": 1003,
+      "evals": {
+        "faithfulness": {
+          "score": 0.0,
+          "passed": false,
+          "result": "fail",
+          "reason": "0/3 claims supported. 3 unsupported",
+          "latency_ms": 0.1,
+          "heuristic": false
+        }
+      }
+    }
+  ]
+}

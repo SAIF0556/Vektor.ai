@@ -20,7 +20,6 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 
 from app.agent.pipeline import Pipeline
-from app.agent.trace import Tracer
 from app.channels.webhook import make_webhook_router
 from app.channels.whatsapp_cloud import WhatsAppCloudAdapter
 from app.clients.portal import PortalClient
@@ -30,6 +29,7 @@ from app.conversation.service import ConversationService
 from app.db import open_db
 from app.kb.search import KnowledgeBase
 from app.maintenance import purge_expired_media
+from app.obs.fi_trace import fi_flush, fi_shutdown, make_tracer
 from app.policy.approvals import ActionNotFound, AlreadyDecided, ApprovalService, NotApprover
 from app.policy.reply_guard import ReplyGuard
 from app.policy.rules import RuleEngine
@@ -91,7 +91,8 @@ class Worker(threading.Thread):
 
     def _one(self, iid: str) -> None:
         try:
-            self.pipeline.process(iid)
+            rec = self.pipeline.process(iid)
+            fi_flush(self.pipeline.tracer, iid, rec)  # Future AGI export; no-op without FI keys, never raises
         except SIEFatal as exc:
             log.error("SIE fatal on %s: %s", iid, exc)
             self.rt.sie_state, self.rt.paused_until = "fatal", time.time() + 30
@@ -115,7 +116,7 @@ def create_app(settings: Settings | None = None, *, sie=None, portal=None, ticke
     cfg = Path(s.config_dir)
     modules_cfg, rules_cfg, approvers_cfg = _yaml(cfg / "modules.yaml"), _yaml(cfg / "rules.yaml"), _yaml(cfg / "approvers.yaml")
     db = open_db(s.db_path)
-    tracer = Tracer(db, s.trace_dir)
+    tracer = make_tracer(db, s.trace_dir)  # FiTracer when FI_API_KEY + FI_SECRET_KEY are set, else Tracer
     if sie is None:
         if s.sie_fake:
             from app.sie.fake import FakeSIE
@@ -145,6 +146,7 @@ def create_app(settings: Settings | None = None, *, sie=None, portal=None, ticke
             worker.start()
         yield
         worker.stop_flag.set()
+        fi_shutdown(tracer)  # flush buffered Future AGI spans (SIGTERM skips atexit)
 
     def _load_kb() -> None:
         try:

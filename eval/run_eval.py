@@ -30,7 +30,6 @@ import uvicorn  # noqa: E402
 import yaml  # noqa: E402
 
 from app.agent.pipeline import Pipeline  # noqa: E402
-from app.agent.trace import Tracer  # noqa: E402
 from app.channels.fake import FakeAdapter  # noqa: E402
 from app.clients.portal import PortalClient  # noqa: E402
 from app.clients.ticketing import TicketingClient  # noqa: E402
@@ -38,6 +37,7 @@ from app.contracts.schemas import ARMS, InboundMessage, MediaAsset, MsgType  # n
 from app.conversation.service import ConversationService  # noqa: E402
 from app.db import open_db  # noqa: E402
 from app.kb.search import KnowledgeBase  # noqa: E402
+from app.obs.fi_trace import fi_flush, fi_shutdown, make_tracer  # noqa: E402
 from app.policy.approvals import ApprovalService  # noqa: E402
 from app.policy.reply_guard import ReplyGuard  # noqa: E402
 from app.policy.rules import RuleEngine  # noqa: E402
@@ -107,7 +107,7 @@ def run(arm: str, run_name: str, limit: int | None, workers: int, scenario: str)
     modules_cfg, rules_cfg = yaml.safe_load((cfg / "modules.yaml").read_text()), yaml.safe_load((cfg / "rules.yaml").read_text())
     approvers = yaml.safe_load((cfg / "approvers.yaml").read_text())
     db = open_db(s.db_path)
-    tracer = Tracer(db, s.trace_dir)
+    tracer = make_tracer(db, s.trace_dir)  # FiTracer when FI_API_KEY + FI_SECRET_KEY are set, else Tracer
     sie = TracedSIE(sink=tracer.sie_sink)
     portal, ticketing = PortalClient(s.portal_base_url), TicketingClient(s.ticketing_base_url)
     adapter = FakeAdapter(approvers=approvers.get("approvers", []))
@@ -130,7 +130,8 @@ def run(arm: str, run_name: str, limit: int | None, workers: int, scenario: str)
 
     def work(item_id: str, iid: str):
         try:
-            pipe.process(iid)
+            rec = pipe.process(iid)
+            fi_flush(tracer, iid, rec)  # Future AGI export; no-op without FI keys, never raises
         except Exception as exc:  # noqa: BLE001
             errors[item_id] = f"{type(exc).__name__}: {exc}"[:300]
 
@@ -180,6 +181,7 @@ def run(arm: str, run_name: str, limit: int | None, workers: int, scenario: str)
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / f"{arm}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2))
     server.should_exit = True
+    fi_shutdown(tracer)
     shutil.rmtree(tmp, ignore_errors=True)
     return result
 
