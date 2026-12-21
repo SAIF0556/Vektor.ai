@@ -1,6 +1,6 @@
 # Evaluation
 
-This page is the full evaluation write-up for GaadiDesk: what each run is, how the labels were made, the blind held-out set and its result, the development-set results, cost and latency, how to reproduce each number, and the caveats.
+This page is the full evaluation write-up for Vektor.ai: what each run is, how the labels were made, the blind held-out set and its result, the development-set results, cost and latency, how to reproduce each number, and the caveats.
 
 Every number below is copied from a file under `eval/results/` or `samples/`, or printed by an offline script. The file is named next to the number or in the section's Sources line. Percentages come with k/n; CI is the Wilson 95% interval. Development-set numbers come from the 60 messages the rules and prompts were tuned on, so they are optimistic for new traffic.
 
@@ -117,7 +117,7 @@ Sources: `samples/eval_holdout.json`, `samples/eval_holdout.labels.json`.
 
 ### Full system and one LLM call
 
-"Full" is the live GaadiDesk pipeline. "LLM alone" is one chat call per message to `Qwen/Qwen3.8-27B-FP8`, the planner model, with the planner's parameters (max_completion_tokens 1500, temperature 0.1). It reads the text the full arm produced at ingest (typed text, captions, OCR, PDF text and voice transcripts, with the regex PII mask), the sender's name and role and the quoted message. It decides kind, module, action, ids, SOP and reply in one JSON object. It has no portal lookup, matcher, portal-state rules, rule table, reranker or reply guard.
+"Full" is the live Vektor.ai pipeline. "LLM alone" is one chat call per message to `Qwen/Qwen3.8-27B-FP8`, the planner model, with the planner's parameters (max_completion_tokens 1500, temperature 0.1). It reads the text the full arm produced at ingest (typed text, captions, OCR, PDF text and voice transcripts, with the regex PII mask), the sender's name and role and the quoted message. It decides kind, module, action, ids, SOP and reply in one JSON object. It has no portal lookup, matcher, portal-state rules, rule table, reranker or reply guard.
 
 | Measure | Full system | LLM alone |
 |---|---|---|

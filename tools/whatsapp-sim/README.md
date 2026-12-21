@@ -1,6 +1,6 @@
 # whatsapp_sim
 
-GaadiDesk's own stand-in for the WhatsApp Cloud API (v26.0 shapes). Run it, point the agent at it, chat in the browser.
+Vektor.ai's own stand-in for the WhatsApp Cloud API (v26.0 shapes). Run it, point the agent at it, chat in the browser.
 
     cd tools/whatsapp-sim && PYTHONPATH=. python -m whatsapp_sim      # http://localhost:8090
 

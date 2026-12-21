@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GaadiDesk</title>
+<title>Vektor.ai</title>
 <style>
 :root{
   color-scheme: dark;
@@ -67,7 +67,7 @@ footer{padding:6px 16px;border-top:1px solid var(--line);background:var(--panel)
 <body>
 <div class="banner" id="banner" role="alert"></div>
 <header>
-  <h1>GaadiDesk <span class="badge">Fleet Portal support triage</span></h1>
+  <h1>Vektor.ai <span class="badge">Fleet Portal support triage</span></h1>
   <span class="badge" id="health">health: ...</span>
   <span class="sp"></span>
   <label for="arm" class="badge">ablation arm</label>
@@ -166,12 +166,12 @@ function guardLine(rec, trace) {
     (said ? "" : `${sep}<span class="gx bad">blocked: nothing sent</span>`);
 }
 
-// The incident's group chat: its messages with what GaadiDesk sent in earlier turns merged in by time (rec.reply.sent,
+// The incident's group chat: its messages with what Vektor.ai sent in earlier turns merged in by time (rec.reply.sent,
 // which also holds this turn's reply), then this turn's reply. A turn that sent nothing has reply.text null: no bubble.
 function chatHtml(inc, rec) {
   const r = (rec && rec.reply) || {}, said = !!r.text;
   const at = m => { const v = Date.parse(m.ts); return isNaN(v) ? Infinity : v; };
-  const bot = (lang, kind, text) => `<div class="bubble bot"><small>GaadiDesk (${esc(lang)})${kind ? " · " + esc(kind) : ""}</small>${esc(text)}</div>`;
+  const bot = (lang, kind, text) => `<div class="bubble bot"><small>Vektor.ai (${esc(lang)})${kind ? " · " + esc(kind) : ""}</small>${esc(text)}</div>`;
   const earlier = (r.sent || []).filter(m => m.text && !(said && m.wamid && m.wamid === r.wamid)).sort((x, y) => at(x) - at(y) || 0);
   let h = "", i = 0;
   for (const m of inc.messages || []) {

@@ -1,6 +1,6 @@
 # Going live
 
-GaadiDesk runs today against a local WhatsApp simulator that speaks the Meta Cloud API v26.0 shapes: signed webhooks,
+Vektor.ai runs today against a local WhatsApp simulator that speaks the Meta Cloud API v26.0 shapes: signed webhooks,
 `POST /v26.0/{phone_number_id}/messages` and the two-step media download. The adapter (`app/channels/whatsapp_cloud.py`)
 builds every URL from `GRAPH_BASE_URL` and `GRAPH_API_VERSION`, so moving to Meta changes configuration, not code.
 **None of the Meta-facing steps below has been run against a real number.** This page says what is expected to work,
@@ -243,7 +243,7 @@ Decide the retention period with whoever owns compliance before storing real KYC
 - **Measure again on the company's own messages.** All eval messages are synthetic. On the 60 development messages
   the rules and prompts were tuned on, the action was right 55/60 on the final code (`eval/results/final/report.md`).
   On the 40 blind held-out messages, run once, it was right 32/40, and a single LLM call given the same text got 34/40
-  (`eval/results/holdout/baseline_llm.md`). The misses differ: GaadiDesk's 8 misses asked a question (3) or went to ops
+  (`eval/results/holdout/baseline_llm.md`). The misses differ: Vektor.ai's 8 misses asked a question (3) or went to ops
   with a ticket (5), while the single call acted on IDs that are not in the portal 5 times and wrote 4 promises. Details
   and every miss: [eval.md](eval.md).
 - **Know what happens when the planner is down.** The rules then decide alone: tickets and questions are fixed

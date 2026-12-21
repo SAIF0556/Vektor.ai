@@ -988,7 +988,7 @@ def write_script(segs: list[dict], cap: dict, a: argparse.Namespace, info: dict,
              f"{mmss(info['duration_s'])}. The chat and dashboard are the real stack; long waits between messages are "
              f"compressed (raw {mmss(info['raw_s'])}). Captions and narration were written after the run from its decision "
              "records, so they say only what happened.")
-    lines = ["# GaadiDesk demo: script and timeline", "", intro, "", "## Chapters (paste into the video description)", ""]
+    lines = ["# Vektor.ai demo: script and timeline", "", intro, "", "## Chapters (paste into the video description)", ""]
     lines += [chapter(s) for s in segs if s["kind"] != "proof" or s["view"] == "json"]
     lines += ["", "## Segments", "", "| Time | Segment | Caption / result on screen | Narration |", "|---|---|---|---|"]
     for s in segs:

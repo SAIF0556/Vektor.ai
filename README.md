@@ -1,10 +1,10 @@
-# GaadiDesk: a WhatsApp support-triage agent that says "no match" instead of guessing
+# Vektor.ai: a WhatsApp support-triage agent that says "no match" instead of guessing
 
 ## The problem and the user
 
 The fleet company runs a Fleet Portal for its vehicles and driver-partners. Its field agents report portal problems in one WhatsApp group, in Hinglish, Hindi (Devanagari) and English, as text, screenshots, PDFs (RC, invoices) and voice notes. Most messages quote a plate like `MH01EW6115` or a driver-partner ID, often mistyped or blurred. Today a person in ops reads every message, decides "bug or how-to?", finds the vehicle in the portal and forwards the issue to the tech pod that owns it. Slow replies leave a vehicle off the road or a driver without work while the agent waits. Wrong replies are worse: a ticket on the wrong vehicle, an answer that invents a step, or a promise ("ho jayega", "it will be done") that nobody made.
 
-GaadiDesk does that triage. All data in this repo is synthetic.
+Vektor.ai does that triage. All data in this repo is synthetic.
 
 ## Track
 
@@ -32,9 +32,9 @@ Needs a person:
 
 Python 3.12, FastAPI, Pydantic v2, httpx, SQLite (sqlite3, no ORM), uv, pytest. Models are hosted on Superlinked SIE (table under "SIE models used" below): Whisper, LightOnOCR, docling, GLiNER2, GLiNER2.5-Decide, bge-m3, Qwen3-Reranker-4B, the Qwen3.8-27B planner, Qwen3Guard and `superlinked/pii-redact`. Tracing and evals: Future AGI traceAI and ai-evaluation. WhatsApp Cloud API message shapes through a local simulator; a mock Fleet Portal and ticketing service.
 
-## How GaadiDesk avoids hallucinating
+## How Vektor.ai avoids hallucinating
 
-GaadiDesk lets the language model propose and makes code decide. Every plate or driver ID is matched against the Fleet Portal with a confidence score; below the threshold the matcher returns `no_match` or `ambiguous` and the agent asks the sender, so it never acts on a guessed vehicle. A declarative rule table (`config/rules.yaml`, R00-R16) checks the planner's proposal against the evidence and the portal state, and can override it, hold it or turn it into a question. How-to answers come only from retrieved SOP passages and cite them. Every outgoing message passes a reply guard (Qwen3Guard plus our own language, PII, promise, ID-echo and grounding checks), which fails an answer that names an SOP it did not cite or a number that is not in the cited text or the evidence. A guard error or an empty verdict counts as a failure: the agent sends a fixed safe template and hands the case to ops. Anything that moves money or writes to the portal is held for a listed approver and is never executed by the model. On a blind 40-message held-out set, run once, the full system acted on 0 plates or IDs that are not in the portal and sent 0 promises, against 5 and 4 for one LLM call deciding alone. That single call picked the labelled action slightly more often (85.0% against our 80.0%), but each of our 8 misses asked a question or handed the case to ops. A Future AGI faithfulness eval of the replies scored [[FI: faithfulness pass rate on the development set]].
+Vektor.ai lets the language model propose and makes code decide. Every plate or driver ID is matched against the Fleet Portal with a confidence score; below the threshold the matcher returns `no_match` or `ambiguous` and the agent asks the sender, so it never acts on a guessed vehicle. A declarative rule table (`config/rules.yaml`, R00-R16) checks the planner's proposal against the evidence and the portal state, and can override it, hold it or turn it into a question. How-to answers come only from retrieved SOP passages and cite them. Every outgoing message passes a reply guard (Qwen3Guard plus our own language, PII, promise, ID-echo and grounding checks), which fails an answer that names an SOP it did not cite or a number that is not in the cited text or the evidence. A guard error or an empty verdict counts as a failure: the agent sends a fixed safe template and hands the case to ops. Anything that moves money or writes to the portal is held for a listed approver and is never executed by the model. On a blind 40-message held-out set, run once, the full system acted on 0 plates or IDs that are not in the portal and sent 0 promises, against 5 and 4 for one LLM call deciding alone. That single call picked the labelled action slightly more often (85.0% against our 80.0%), but each of our 8 misses asked a question or handed the case to ops. A Future AGI faithfulness eval of the replies scored [[FI: faithfulness pass rate on the development set]].
 
 Sources: [`eval/results/holdout/baseline_llm.md`](eval/results/holdout/baseline_llm.md) and [`eval/results/holdout/report.md`](eval/results/holdout/report.md). The full comparison is under "Results" below.
 
@@ -90,7 +90,7 @@ The recorded run's decision records and messages are in [`samples/demo_run/trans
 
 ## What it does
 
-A field agent posts `MH01EW6115 assign nahi ho rahi, error aa raha hai`, then a screenshot of the error. Eight seconds after the last message (30 s in production) GaadiDesk treats the burst as one incident:
+A field agent posts `MH01EW6115 assign nahi ho rahi, error aa raha hai`, then a screenshot of the error. Eight seconds after the last message (30 s in production) Vektor.ai treats the burst as one incident:
 
 1. reads the screenshot (OCR), a PDF (docling) or a voice note (Whisper), detects the language, masks Aadhaar/PAN/DL/phone numbers;
 2. extracts plates, driver-partner ids and error text, and matches them against the Fleet Portal with a slot-aware OCR-confusion edit distance. Below the confidence or margin threshold it says "no match" or asks, and never tickets a guess;
@@ -205,7 +205,7 @@ The UI (`/ui`) shows the chat mirror, the SIE trace per incident, the decision J
 
 ## Closest product
 
-The closest product is [Pylon](https://www.usepylon.com/): it ingests Slack, Teams, Discord, WhatsApp and email into one queue, triages with AI, lets humans approve replies and links to Linear, Jira and GitHub. Thena and Unthread are similar but Slack-first. Indian WhatsApp platforms (Gupshup, Haptik, Yellow.ai, Wati and others) aim at customer FAQ and sales. What GaadiDesk does that Pylon does not document:
+The closest product is [Pylon](https://www.usepylon.com/): it ingests Slack, Teams, Discord, WhatsApp and email into one queue, triages with AI, lets humans approve replies and links to Linear, Jira and GitHub. Thena and Unthread are similar but Slack-first. Indian WhatsApp platforms (Gupshup, Haptik, Yellow.ai, Wati and others) aim at customer FAQ and sales. What Vektor.ai does that Pylon does not document:
 
 - resolves Indian plates (standard, BH, temporary, legacy TS/OR/UA) and driver-partner ids against the operator's own portal with OCR- and speech-aware fuzzy matching and an explicit "no match";
 - separates real bugs from flow confusion using portal state (for example "assign nahi ho rahi" on a vehicle with an open work order is expected behaviour: it answers with the SOP instead of ticketing);

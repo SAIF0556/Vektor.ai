@@ -4,7 +4,7 @@ One incident, end to end, as the code runs it today. The model ids are the ones 
 diagram in four bands: the WhatsApp message becomes an incident (deterministic code), SIE models read it and code grounds
 it in the Fleet Portal, an LLM proposes and the rule table decides, and the guard checks every outgoing message.
 
-![GaadiDesk architecture](diagrams/architecture.png)
+![Vektor.ai architecture](diagrams/architecture.png)
 
 Slide version (16:9, simplified): [`diagrams/architecture-slide.png`](diagrams/architecture-slide.png).
 Sources: [`diagrams/architecture.mmd`](diagrams/architecture.mmd), [`diagrams/approval.mmd`](diagrams/approval.mmd),
@@ -17,7 +17,7 @@ that decides, yellow needs a human approver, the dark-blue box is the guard.
 
 ```mermaid
 flowchart TB
-  %% GaadiDesk: one incident end to end. Source for docs/architecture.md and architecture.svg/png.
+  %% Vektor.ai: one incident end to end. Source for docs/architecture.md and architecture.svg/png.
   %% Re-render: uv run python docs/diagrams/render.py   (theme and spacing: docs/diagrams/mermaid-config.json)
   subgraph R1["1 · WhatsApp message to incident (deterministic code)"]
     direction LR
@@ -158,7 +158,7 @@ sequenceDiagram
   autonumber
   actor FA as Field agent
   participant WA as WhatsApp group (simulator)
-  participant GD as GaadiDesk worker
+  participant GD as Vektor.ai worker
   participant PA as pending_actions (SQLite)
   actor OP as Ops approver
   participant FP as Mock Fleet Portal

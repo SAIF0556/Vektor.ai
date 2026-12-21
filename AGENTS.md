@@ -1,4 +1,4 @@
-# AGENTS.md: GaadiDesk
+# AGENTS.md: Vektor.ai
 
 WhatsApp support-triage agent for "the fleet company" and its "Fleet Portal". NEVER write, guess or search for the real
 company name. Hackathon: Future AGI Hacks, Track 04 (Customer support), due 7 Jan 2027, 11:59 PM IST; plan in

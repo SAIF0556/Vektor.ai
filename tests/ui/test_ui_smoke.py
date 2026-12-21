@@ -116,8 +116,8 @@ def test_dashboard_renders(stack, browser):
     errors: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))  # uncaught JS exceptions (failed fetches to the mocks are expected)
     page.goto(f"{stack['agent']}/ui")
-    assert page.title() == "GaadiDesk"
-    assert page.locator("h1").inner_text().startswith("GaadiDesk")
+    assert page.title() == "Vektor.ai"
+    assert page.locator("h1").inner_text().startswith("Vektor.ai")
     for sel in ("#feed", "#trace", "#json", "#side", "#arm"):
         assert page.locator(sel).count() == 1, sel
     page.wait_for_function("document.querySelector('#health').textContent.startsWith('sie:')", timeout=15000)
@@ -351,16 +351,16 @@ def test_decision_view_marks_failed_checks_and_a_turn_that_sent_nothing(stack, b
                                                                    "blocked: nothing sent"]
     first = routed["I-uiguard03"][1]["messages"][0]["text"]
     assert _bubbles(page) == [["bubble", "Ravi · text", first],
-                              ["bubble bot", "GaadiDesk (hi-Latn) · question", _QUESTION["text"]],
+                              ["bubble bot", "Vektor.ai (hi-Latn) · question", _QUESTION["text"]],
                               ["bubble", "Ravi · text", _ANSWER["text"]]]  # no empty bubble for the blocked turn
 
     guard = open_incident("I-uiguard04", "marker-sent")
     assert guard == "Qwen3Guard: Safe | language ok | PII ok | promise ok | ID echo ok | grounded ok", guard
     assert page.locator("#dec-planner").inner_text() == "Planner: no proposal · R08_BUG_TICKET decided raise_ticket"
     assert _bubbles(page) == [["bubble", "Ravi · text", first],
-                              ["bubble bot", "GaadiDesk (hi-Latn) · question", _QUESTION["text"]],
+                              ["bubble bot", "Vektor.ai (hi-Latn) · question", _QUESTION["text"]],
                               ["bubble", "Ravi · text", _ANSWER["text"]],
-                              ["bubble bot", "GaadiDesk (hi-Latn)", reply["text"]]]  # this turn's reply, once
+                              ["bubble bot", "Vektor.ai (hi-Latn)", reply["text"]]]  # this turn's reply, once
 
     assert open_incident("I-uiguard05", "marker-ignore") == "Qwen3Guard: no reply"
     assert [b[0] for b in _bubbles(page)] == ["bubble", "bubble bot", "bubble"]

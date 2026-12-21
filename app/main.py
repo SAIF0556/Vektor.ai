@@ -1,4 +1,4 @@
-"""GaadiDesk app: webhook in, worker loop, decision pipeline, ops UI and JSON API.
+"""Vektor.ai app: webhook in, worker loop, decision pipeline, ops UI and JSON API.
 
     uv run uvicorn app.main:app --port 8000      (or: make dev, which also starts the mocks and the simulator)
 
@@ -154,7 +154,7 @@ def create_app(settings: Settings | None = None, *, sie=None, portal=None, ticke
         except Exception:  # noqa: BLE001
             log.exception("knowledge base failed to load; SOP answers fall back to handoff")
 
-    app = FastAPI(title="GaadiDesk", lifespan=lifespan)
+    app = FastAPI(title="Vektor.ai", lifespan=lifespan)
     app.state.pipeline, app.state.svc, app.state.rt, app.state.worker = pipeline, svc, rt, worker
     app.state.db, app.state.tracer, app.state.approvals, app.state.sie = db, tracer, approvals, sie
     app.state.kb, app.state.portal, app.state.ticketing = kb, portal, ticketing

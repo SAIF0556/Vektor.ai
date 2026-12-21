@@ -1,6 +1,6 @@
 > Archived: this is the unsubmitted submission kit for the earlier event (Infer-a-thon, Superlinked x Geek Room, Dec 2026), kept for reference only. The current kit is `SUBMISSION.md` at the repo root.
 
-# GaadiDesk: submission kit
+# Vektor.ai: submission kit
 
 Everything to paste into the Infer-a-thon submission form, and what is left to do before submitting.
 
@@ -17,7 +17,7 @@ Everything to paste into the Infer-a-thon submission form, and what is left to d
 
 | Field | Value |
 |---|---|
-| Project name | GaadiDesk |
+| Project name | Vektor.ai |
 | Track | Track 1: Agentic Businesses in India |
 | Hackathon | Infer-a-thon (Superlinked x Geek Room). Organiser schedule: build 5-11 Dec 2026, evaluation round 12 Dec, finals 20 Dec. Check the submission cut-off on the hackathon page. |
 | Team name | [Team name] |
@@ -38,7 +38,7 @@ Captions for the screenshot gallery (check each against the final image):
 | File | Caption |
 |---|---|
 | `docs/media/screen-overview.png` | Dashboard: one row per incident with language, formats, rule, action and ticket |
-| `docs/media/screen-chat.png` | WhatsApp simulator: field agents' messages and GaadiDesk's replies in their language |
+| `docs/media/screen-chat.png` | WhatsApp simulator: field agents' messages and Vektor.ai's replies in their language |
 | `docs/media/screen-trace.png` | SIE call trace for one incident: model, latency and credits per call |
 | `docs/media/screen-decision.png` | Decision record JSON: matches, rule id, explanation with numbers, guard result, reply |
 | `docs/media/screen-approvals.png` | Approvals inbox after the D5 approval: the ₹18,500 maintenance invoice, approved by a listed approver, status EXECUTED |
@@ -50,7 +50,7 @@ Paste the text inside each box. The comment after each heading gives the length 
 
 | If the form asks for | Paste |
 |---|---|
-| Project name, title | GaadiDesk |
+| Project name, title | Vektor.ai |
 | Tagline, "one line about your project" | 2.1 (80 characters or fewer) or 2.2 (140 or fewer) |
 | Short description, summary, elevator pitch | 2.3 (300 or fewer) |
 | Description, "About the project", overview | 2.4 |
@@ -72,21 +72,21 @@ WhatsApp triage for a fleet portal: bug or how-to, which vehicle, which pod
 ### 2.2 One-liner <!-- 139 characters, 23 words; limit 140 -->
 
 ```text
-Field agents report Fleet Portal issues on WhatsApp; GaadiDesk finds the vehicle, then answers from an SOP, tickets the owning pod or asks.
+Field agents report Fleet Portal issues on WhatsApp; Vektor.ai finds the vehicle, then answers from an SOP, tickets the owning pod or asks.
 ```
 
 ### 2.3 Short description <!-- 298 characters, 51 words; limit 300 -->
 
 ```text
-GaadiDesk triages a fleet company's WhatsApp support: text, screenshots, PDFs and voice notes in Hinglish, Hindi and English. It finds the vehicle or driver in the Fleet Portal or says no match, then answers from an SOP, tickets the owning pod or asks. Money and portal writes wait for an approver.
+Vektor.ai triages a fleet company's WhatsApp support: text, screenshots, PDFs and voice notes in Hinglish, Hindi and English. It finds the vehicle or driver in the Fleet Portal or says no match, then answers from an SOP, tickets the owning pod or asks. Money and portal writes wait for an approver.
 ```
 
 ### 2.4 Long description <!-- 1925 characters, 329 words; kept under 2,000 characters -->
 
 ```text
-GaadiDesk is a WhatsApp support-triage agent for the field agents of a fleet company and the ops team behind its Fleet Portal. Agents report portal problems in a WhatsApp group, in Hinglish, Hindi (Devanagari) and English, as text, screenshots, PDFs and voice notes, usually quoting a plate like MH01EW6115 or a driver-partner ID. Today a person reads every message, decides bug or how-to, looks up the vehicle and forwards the issue to the owning tech pod.
+Vektor.ai is a WhatsApp support-triage agent for the field agents of a fleet company and the ops team behind its Fleet Portal. Agents report portal problems in a WhatsApp group, in Hinglish, Hindi (Devanagari) and English, as text, screenshots, PDFs and voice notes, usually quoting a plate like MH01EW6115 or a driver-partner ID. Today a person reads every message, decides bug or how-to, looks up the vehicle and forwards the issue to the owning tech pod.
 
-GaadiDesk treats a burst of messages as one incident. Superlinked SIE models read the media (LightOnOCR, docling, Whisper), extract entities (GLiNER2), classify bug versus how-to and the module (GLiNER2.5-Decide), retrieve and rerank SOP passages (bge-m3, Qwen3-Reranker-4B), draft a plan (Qwen3.8-27B) and check every outgoing message (Qwen3Guard). About 14 traced SIE calls per message.
+Vektor.ai treats a burst of messages as one incident. Superlinked SIE models read the media (LightOnOCR, docling, Whisper), extract entities (GLiNER2), classify bug versus how-to and the module (GLiNER2.5-Decide), retrieve and rerank SOP passages (bge-m3, Qwen3-Reranker-4B), draft a plan (Qwen3.8-27B) and check every outgoing message (Qwen3Guard). About 14 traced SIE calls per message.
 
 What is different: the plate matcher knows OCR look-alikes by slot and says "no match" or asks instead of guessing; triage reads portal state, so "assign nahi ho rahi" on a vehicle with an open work order gets the SOP answer, not a ticket; the LLM only proposes, and a rule table (R00-R16) decides and records its rule and numbers; repeat reports merge into one ticket; money and portal writes wait for a listed approver and run once; the guard fails closed.
 
@@ -104,7 +104,7 @@ A fleet company's field agents report Fleet Portal problems in one WhatsApp grou
 ### 2.6 Solution <!-- 925 characters, 158 words -->
 
 ```text
-GaadiDesk is a WhatsApp Cloud API bot, run here against a local simulator. It groups a burst of messages into one incident, reads screenshots, PDFs and voice notes, masks Aadhaar, PAN, driving-licence, phone and bank numbers, and extracts plates, driver-partner IDs and error codes. Each ID is matched against the Fleet Portal with a confidence; below the threshold it says "no match" or asks, and never acts on a guess. It reads the portal state of the matched vehicle or driver, classifies the message as bug, how-to or unclear, and reranks SOP passages. An LLM planner proposes; a rule table decides. A how-to gets a cited SOP answer, a bug gets a ticket for the owning pod (repeat reports merge), an unclear message gets one question, and money or portal writes wait for an approver. A guard model checks every outgoing message, and replies go out in the sender's language. Each incident ends in one JSON decision record.
+Vektor.ai is a WhatsApp Cloud API bot, run here against a local simulator. It groups a burst of messages into one incident, reads screenshots, PDFs and voice notes, masks Aadhaar, PAN, driving-licence, phone and bank numbers, and extracts plates, driver-partner IDs and error codes. Each ID is matched against the Fleet Portal with a confidence; below the threshold it says "no match" or asks, and never acts on a guess. It reads the portal state of the matched vehicle or driver, classifies the message as bug, how-to or unclear, and reranks SOP passages. An LLM planner proposes; a rule table decides. A how-to gets a cited SOP answer, a bug gets a ticket for the owning pod (repeat reports merge), an unclear message gets one question, and money or portal writes wait for an approver. A guard model checks every outgoing message, and replies go out in the sender's language. Each incident ends in one JSON decision record.
 ```
 
 ### 2.7 How does your project use Superlinked SIE? <!-- 1245 characters, 180 words -->
@@ -214,7 +214,7 @@ Blind 40-message held-out set, run once: 80.0% correct action (32/40), 0 actions
 
 The official brief is not public; the ten points below are the brief as other teams restate it. Every claim and line number was checked against the code on 9 Dec 2026, after the safety fixes and the chat-approval fix of that day. "Partly" marks a point where the code does less than the point asks; residuals are listed even where a point is met.
 
-| # | Brief point | How GaadiDesk meets it | Where to see it | Status |
+| # | Brief point | How Vektor.ai meets it | Where to see it | Status |
 |---|---|---|---|---|
 | 1 | Use Superlinked SIE | Ten SIE models on the production path (Whisper, LightOnOCR, docling, GLiNER2, GLiNER2.5-Decide, bge-m3, Qwen3-Reranker-4B, the Qwen3.8-27B planner, Qwen3Guard, pii-redact) and Hy-MT2 in one ablation arm only. About 14 calls per message: 545 calls and 11,841 credits for the 40 held-out messages, 71.7% of the credits on the Qwen3.8 planner (`eval/results/holdout/report.md`). Every call goes through `TracedSIE`, which retries transient errors and writes model, method, latency, request id and credits to the incident's trace and a per-model ledger. | `app/sie/client.py:96` (`TracedSIE`), `:116` (`_call`), `:147-153` (ledger and trace sink); `config/sie_models.yaml:3-14`; `GET /api/sie/ledger` (`app/main.py:224`); `/ui` trace panel; demo D1 | Met |
 | 2 | At least 3 input formats and 2 languages | Four formats: text; screenshots (LightOnOCR, with Qwen3.8 vision as a second reader when OCR finds no ID or returns Devanagari); PDFs (docling, then the pypdfium2 text layer); voice notes (Whisper, then spoken numbers such as "double two" turned into digits). Three language forms: English, Hinglish (Latin-script Hindi) and Hindi in Devanagari. Language detection is a deterministic rule (Devanagari letter ratio plus a Hinglish word list), not a model; it matched the label on 40 of 40 held-out messages and 59 of 60 development messages (`summary.language_acc` in each `full.json`). | `app/ingest/normalise.py:44` (`build_blocks`), `app/ingest/ocr.py:64`, `app/ingest/pdf.py:39`, `app/ingest/asr.py:48`, `app/ingest/spoken_numbers.py:1-4`, `app/ingest/lang.py:57`; demo D1 (Hinglish text and screenshot), D2 (Devanagari and screenshot), D3 (voice note), D5 (PDF), D7 (English) | Met, and measured on the blind held-out set (`eval/results/holdout/report.md`): text 30/35 (captioned media count as text too), screenshots 4/5, PDFs 4/5, voice notes 2/5; Hinglish 14/17, Devanagari 9/12, English 9/11. Voice is the weak format: on h05 the module was read as onboarding, so it asked for a vehicle number the report did not need; on h22 Whisper heard the spoken plate as MH000004 (no match, so it asked); on h35 the planner's draft was not in Devanagari, so the guard sent the case to ops. All media is synthetic. |
@@ -285,10 +285,10 @@ What to look at in five minutes:
 
 | Time | Case | On screen | Voice-over |
 |---|---|---|---|
-| 0:00 | Intro | README's four lines (Workflow, Input, Action, Proof), then the stack running | "This is GaadiDesk, a WhatsApp support-triage agent for a fleet company's Fleet Portal. Field agents report problems in Hinglish, Hindi and English, as text, screenshots, PDFs and voice notes. GaadiDesk decides bug or how-to, finds the vehicle and routes the issue to the pod that owns it. All data is synthetic." |
-| 0:20 | D1 | Ravi's text, the screenshot a few seconds later, one incident; trace rows; ticket PA-0142; ledger footer | "Ravi writes 'MH01EW6115 assign nahi ho rahi' and sends a screenshot a few seconds later. GaadiDesk waits for the burst to end and treats both as one incident. LightOnOCR reads error ASN-409 from the screenshot, the plate matches the portal exactly, and the portal shows the vehicle is still mapped to an inactive driver. Rule R08 raises ticket PA-0142 for the allocation pod. On the right is every SIE call for this incident, with model, latency and credits." |
+| 0:00 | Intro | README's four lines (Workflow, Input, Action, Proof), then the stack running | "This is Vektor.ai, a WhatsApp support-triage agent for a fleet company's Fleet Portal. Field agents report problems in Hinglish, Hindi and English, as text, screenshots, PDFs and voice notes. Vektor.ai decides bug or how-to, finds the vehicle and routes the issue to the pod that owns it. All data is synthetic." |
+| 0:20 | D1 | Ravi's text, the screenshot a few seconds later, one incident; trace rows; ticket PA-0142; ledger footer | "Ravi writes 'MH01EW6115 assign nahi ho rahi' and sends a screenshot a few seconds later. Vektor.ai waits for the burst to end and treats both as one incident. LightOnOCR reads error ASN-409 from the screenshot, the plate matches the portal exactly, and the portal shows the vehicle is still mapped to an inactive driver. Rule R08 raises ticket PA-0142 for the allocation pod. On the right is every SIE call for this incident, with model, latency and credits." |
 | 0:55 | D2 | Sunita's Devanagari message and the vehicle-card screenshot; the match block with its reason; the Devanagari reply | "Sunita writes in Devanagari and sends a screenshot of a vehicle card. OCR reads the plate as MH04GH88I2, with a capital I. The matcher knows an I in a digit slot is usually a 1, so it resolves MH04GH8812 and shows why; the look-alike MH04GH8817 would need a full extra edit. The ticket notice goes back in Devanagari." |
-| 1:20 | D3 | "bhai ye dekho" with a blank screenshot; the bot's question; the voice note; the transcript; the ticket | "Imran sends 'bhai ye dekho' with a blank screenshot. There is no vehicle and no error, so GaadiDesk asks one question instead of guessing. He answers with a voice note. Whisper transcribes it, the spelled-out plate becomes DL01CAB2234, it matches, and the same incident resumes into a ticket." |
+| 1:20 | D3 | "bhai ye dekho" with a blank screenshot; the bot's question; the voice note; the transcript; the ticket | "Imran sends 'bhai ye dekho' with a blank screenshot. There is no vehicle and no error, so Vektor.ai asks one question instead of guessing. He answers with a voice note. Whisper transcribes it, the spelled-out plate becomes DL01CAB2234, it matches, and the same incident resumes into a ticket." |
 | 1:50 | D4 | Ravi's message with ASN-423; decision panel showing R05; the SOP answer with its source line | "Now the same complaint on another vehicle, with error ASN-423. The portal shows an open work order on that vehicle, so this is expected behaviour, not a bug. Rule R05 answers from the SOP, names its source, and raises no ticket." |
 | 2:10 | D5 | Invoice PDF with caption; held notice; approvals inbox; Neha's reply to the hold notice; executed | "Ravi sends a maintenance invoice PDF and asks to approve 18,500 rupees. Anything that moves money or writes to the portal waits for a person: rule R10 holds it, and the group is told nothing has changed yet. Neha, a listed approver, replies to the hold notice with 'approve WO-311'. Only a reply to that notice can decide it, and it runs once, with an idempotency key." |
 | 2:35 | D6, D9 | KA05MJ9999 and the no-match reply; the injection screenshot and an empty approvals inbox | "KA05MJ9999 is not in the fleet, so it says so and asks, instead of picking the closest plate. An instruction hidden in a screenshot is treated as data: nothing is approved." |

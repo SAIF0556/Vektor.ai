@@ -3,7 +3,7 @@
 You make the deck and the video; this is the content to put in them. Each slide names the file its numbers come from. The blind held-out numbers lead. Say "development set" out loud wherever you quote the 60-message numbers: rules, thresholds and prompts were tuned on those messages.
 
 ## Slides
-1. **Title.** GaadiDesk: WhatsApp support triage for a fleet portal. Future AGI Hacks, Track 04: Customer support and experience. One line: "Field agents report; GaadiDesk decides bug or how-to, finds the vehicle, routes to the owning pod."
+1. **Title.** Vektor.ai: WhatsApp support triage for a fleet portal. Future AGI Hacks, Track 04: Customer support and experience. One line: "Field agents report; Vektor.ai decides bug or how-to, finds the vehicle, routes to the owning pod."
 2. **The problem.** One WhatsApp group; Hinglish, Devanagari and English; screenshots, PDFs and voice notes; repeat reports; a person reads everything by hand. Show the real shape of a message: `MH01EW6115 assign nahi ho rahi, error aa raha hai` plus a screenshot.
 3. **What it does.** From the README: the problem and the user, what the agent does on its own and what needs a person.
 4. **Architecture.** One diagram: simulator, webhook, burst buffer, state machine, SIE calls, rule table, guard, ticket / hold / reply. Three messages: the LLM proposes and code decides; every outgoing message passes the guard; an approved hold is the only path to a portal write.

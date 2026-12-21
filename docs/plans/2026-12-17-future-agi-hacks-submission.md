@@ -1,9 +1,9 @@
-# Adapt GaadiDesk for the Future AGI Hacks submission (Track 04, with the tracing/evals bonus)
+# Adapt Vektor.ai for the Future AGI Hacks submission (Track 04, with the tracing/evals bonus)
 
 _2026-12-17 · branch `main` · owner: project owner. Status lines are updated as work lands._
 
 ## Goal
-GaadiDesk (a WhatsApp support-triage agent for a fleet company's "Fleet Portal") was built for another hackathon and never submitted. Submit it to Future AGI Hacks under **Track 04, Customer support and experience**. The submission is due **7 Jan 2027, 11:59 PM** (registration closes 31 Dec 11:59 PM IST; tracks go live 20 Dec). Judging: real problem 25%, works live 25%, doesn't hallucinate 25%, agent design 25%, bonus +10 for Future AGI tracing and evals shown in the demo.
+Vektor.ai (a WhatsApp support-triage agent for a fleet company's "Fleet Portal") was built for another hackathon and never submitted. Submit it to Future AGI Hacks under **Track 04, Customer support and experience**. The submission is due **7 Jan 2027, 11:59 PM** (registration closes 31 Dec 11:59 PM IST; tracks go live 20 Dec). Judging: real problem 25%, works live 25%, doesn't hallucinate 25%, agent design 25%, bonus +10 for Future AGI tracing and evals shown in the demo.
 
 The repo already covers most of the checklist. The gaps are: Future AGI tracing and evals (the bonus), a hackathon-specific README and submission text, removal of the old hackathon's framing, a public repo, and a re-cut demo that shows the traces and evals.
 
@@ -73,7 +73,7 @@ From the repo root:
 - **Status:** Draft done 2026-12-19; `[[FI: ...]]` and `[[LINK: ...]]` slots left for the owner.
 - **Where:** `README.md:1-8` (summary and "Superlinked has permission to republish..." at line 8), `:10-20` (demo placeholder `[[LINK: demo video]]`), the SIE models table (line 50 onward).
 - **Problem:** README is written for the old hackathon and has unfilled placeholders. The guide requires: public GitHub repo with a clear README, setup steps another team can follow, track/stack/problem, trace and eval screenshots, and one paragraph on how the agent avoids hallucinating.
-- **Fix:** Rewrite the top of the README to carry, in this order: problem and user (who the business is and what slow replies cost, "fleet company" only), track (Track 04), what the agent does alone vs. what needs a human, stack, a section **How GaadiDesk avoids hallucinating** (one paragraph; source it from the existing mechanisms: threshold-gated matching returning `no_match`/`ambiguous`, declarative rules in `config/rules.yaml`, cited SOP answers, the guard with fixed-template fallback, held approvals; plus the new faithfulness eval numbers), Future AGI section with the trace and eval screenshots, setup steps. Remove the "Superlinked has permission to republish" line (that permission applied to the other event; ask the owner if it should stay as general permission, see D-3). Keep the SIE model table as the stack description.
+- **Fix:** Rewrite the top of the README to carry, in this order: problem and user (who the business is and what slow replies cost, "fleet company" only), track (Track 04), what the agent does alone vs. what needs a human, stack, a section **How Vektor.ai avoids hallucinating** (one paragraph; source it from the existing mechanisms: threshold-gated matching returning `no_match`/`ambiguous`, declarative rules in `config/rules.yaml`, cited SOP answers, the guard with fixed-template fallback, held approvals; plus the new faithfulness eval numbers), Future AGI section with the trace and eval screenshots, setup steps. Remove the "Superlinked has permission to republish" line (that permission applied to the other event; ask the owner if it should stay as general permission, see D-3). Keep the SIE model table as the stack description.
 - **Test:** Follow the README setup steps in a fresh clone in a temp directory with `SIE_FAKE=1`: `uv sync`, `make seed`, `make check` all succeed. `grep -n "\[\[" README.md` returns nothing.
 - **Files:** `README.md`, `docs/media/` (new screenshots).
 - **Effort:** small
@@ -99,7 +99,7 @@ From the repo root:
 
 ### W-7 · medium · hygiene — Repo ready to be public
 - **Status:** Done 2026-12-19: `.gitignore` covers the pass image, guide PDF and `.venv-fi-evals/`; secrets scan found only placeholders; fresh-copy install and `make check` run by the orchestrator.
-- **Where:** repo root; `.gitignore`; `git remote` is `https://github.com/SAIF0556/GaadiDesk.git`.
+- **Where:** repo root; `.gitignore`; `git remote` is `https://github.com/SAIF0556/Vektor.ai.git`.
 - **Problem:** The guide requires a public repo with keys kept out. Untracked files include the participant pass and guide. `gaadidesk.db*` and `logs/`/`traces/` exist locally.
 - **Fix:** Add `doomsday-pass-*.png` and `participant-guide.pdf` to `.gitignore` (or move them out of the repo). Scan the tracked tree and history for secrets (`git ls-files | xargs grep -n -i "api[_-]key\|secret"`, and check no `.env` was ever committed with `git log --all --full-history -- .env`; read-only git commands are fine, but the owner should run them if the no-git rule is to be kept strictly). Grep for the real company name is **not** to be done by the assistant (project rule); the owner should confirm by eye that the demo media and sample data do not show it. Confirm `LICENSE` (Apache-2.0) is acceptable for this event.
 - **Test:** Fresh clone in a temp directory: `uv sync && make seed && make check` passes with no `.env`.

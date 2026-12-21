@@ -1,4 +1,4 @@
-"""Tiny agent for trying the simulator without GaadiDesk.
+"""Tiny agent for trying the simulator without Vektor.ai.
 
     uvicorn echo_agent:app --port 8000      (from this folder)
     python -m whatsapp_sim                  (another terminal; open http://localhost:8090)

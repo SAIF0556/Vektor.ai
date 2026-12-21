@@ -1,4 +1,4 @@
-# GaadiDesk: submission kit for Future AGI Hacks
+# Vektor.ai: submission kit for Future AGI Hacks
 
 What to submit to Future AGI Hacks (Geek Room x Future AGI), Track 04 "Customer support and experience", and what is still left to do.
 
@@ -12,7 +12,7 @@ What to submit to Future AGI Hacks (Geek Room x Future AGI), Track 04 "Customer 
 
 | Field | Value |
 |---|---|
-| Project | GaadiDesk: a WhatsApp support-triage agent for the fleet company's Fleet Portal |
+| Project | Vektor.ai: a WhatsApp support-triage agent for the fleet company's Fleet Portal |
 | Hackathon | Future AGI Hacks (Geek Room x Future AGI) |
 | Track | Track 04: Customer support and experience |
 | Team name | [Team name] |
@@ -102,10 +102,10 @@ It says so, and asks or hands off. It does not guess.
 
 The comparison: one LLM call deciding alone, with all 15 SOPs in its prompt, cannot say "no match". It ticketed or answered naming 5 plates or IDs that are not in Fleet Portal (h01, h03, h14, h34, h39) and wrote 4 promises (`eval/results/holdout/baseline_llm.md`). It picked the labelled action more often, 85.0% (34/40) against our 80.0% (32/40); our system traded those points for 0 actions on unknown IDs and 0 promises.
 
-## 5. How GaadiDesk avoids hallucinating (ready to paste)
+## 5. How Vektor.ai avoids hallucinating (ready to paste)
 
 ```text
-GaadiDesk lets the language model propose and makes code decide. Every plate or driver ID is matched against the Fleet Portal with a confidence score; below the threshold the matcher returns no_match or ambiguous and the agent asks the sender, so it never acts on a guessed vehicle. A declarative rule table (config/rules.yaml, R00-R16) checks the planner's proposal against the evidence and the portal state, and can override it, hold it or turn it into a question. How-to answers come only from retrieved SOP passages and cite them. Every outgoing message passes a reply guard (Qwen3Guard plus our own language, PII, promise, ID-echo and grounding checks), which fails an answer that names an SOP it did not cite or a number that is not in the cited text or the evidence. A guard error or an empty verdict counts as a failure: the agent sends a fixed safe template and hands the case to ops. Anything that moves money or writes to the portal is held for a listed approver and is never executed by the model. On a blind 40-message held-out set, run once, the full system acted on 0 plates or IDs that are not in the portal and sent 0 promises, against 5 and 4 for one LLM call deciding alone. That single call picked the labelled action slightly more often (85.0% against our 80.0%), but each of our 8 misses asked a question or handed the case to ops. A Future AGI faithfulness eval of the replies scored [[FI: faithfulness pass rate on the development set]].
+Vektor.ai lets the language model propose and makes code decide. Every plate or driver ID is matched against the Fleet Portal with a confidence score; below the threshold the matcher returns no_match or ambiguous and the agent asks the sender, so it never acts on a guessed vehicle. A declarative rule table (config/rules.yaml, R00-R16) checks the planner's proposal against the evidence and the portal state, and can override it, hold it or turn it into a question. How-to answers come only from retrieved SOP passages and cite them. Every outgoing message passes a reply guard (Qwen3Guard plus our own language, PII, promise, ID-echo and grounding checks), which fails an answer that names an SOP it did not cite or a number that is not in the cited text or the evidence. A guard error or an empty verdict counts as a failure: the agent sends a fixed safe template and hands the case to ops. Anything that moves money or writes to the portal is held for a listed approver and is never executed by the model. On a blind 40-message held-out set, run once, the full system acted on 0 plates or IDs that are not in the portal and sent 0 promises, against 5 and 4 for one LLM call deciding alone. That single call picked the labelled action slightly more often (85.0% against our 80.0%), but each of our 8 misses asked a question or handed the case to ops. A Future AGI faithfulness eval of the replies scored [[FI: faithfulness pass rate on the development set]].
 ```
 
 Sources: `eval/results/holdout/baseline_llm.md` (0 against 5, 0 against 4, 85.0% and 80.0%) and `eval/results/holdout/report.md` (8 misses).
@@ -113,7 +113,7 @@ Sources: `eval/results/holdout/baseline_llm.md` (0 against 5, 0 against 4, 85.0%
 ## 6. Disclosure (optional; the owner decides whether to use it)
 
 ```text
-The base GaadiDesk system was built in early December 2026 for another hackathon and was not submitted there. For Future AGI Hacks we added the Future AGI tracing and evaluation layer, the fix that a trace or eval showed was needed, and a new demo. The blind held-out results quoted here are from a single run on 9 Dec 2026 and were not re-run or tuned on.
+The base Vektor.ai system was built in early December 2026 for another hackathon and was not submitted there. For Future AGI Hacks we added the Future AGI tracing and evaluation layer, the fix that a trace or eval showed was needed, and a new demo. The blind held-out results quoted here are from a single run on 9 Dec 2026 and were not re-run or tuned on.
 ```
 
 ## 7. Owner actions, in date order
