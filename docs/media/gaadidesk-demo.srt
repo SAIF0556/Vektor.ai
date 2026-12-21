@@ -1,6 +1,6 @@
 1
 00:00:00,350 --> 00:00:05,477
-GaadiDesk turns a fleet portal's WhatsApp support group into checked decisions.
+Vektor.ai turns a fleet portal's WhatsApp support group into checked decisions.
 
 2
 00:00:05,477 --> 00:00:09,241

@@ -1,4 +1,4 @@
-"""List the models visible to this SIE key and check the ones GaadiDesk needs.
+"""List the models visible to this SIE key and check the ones Vektor.ai needs.
 
 Usage: uv run python scripts/list_sie_models.py [--json out.json] [--force]
 Reads SIE_API_KEY / SIE_BASE_URL from the environment or .env (surrounding quotes are stripped).

@@ -103,7 +103,7 @@ def called(rec: dict, step: str) -> bool:
 # ------------------------------------------------------------------ speech
 # Tokens that mix capitals and digits (plates, ticket ids, rule ids, SOP ids) are spelled out character by character.
 _ID = re.compile(r"(?<![\w-])(?=[A-Za-z0-9-]*\d)(?=[A-Za-z0-9-]*[A-Z])[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?![\w-])")
-_WORDS = [("GaadiDesk", "Gaadi Desk"), ("GLiNER2.5-Decide", "GLiNER 2.5 Decide"), ("bge-m3", "B G E M 3"), ("Qwen3", "Qwen 3"),
+_WORDS = [("Vektor.ai", "Vektor.ai"), ("GLiNER2.5-Decide", "GLiNER 2.5 Decide"), ("bge-m3", "B G E M 3"), ("Qwen3", "Qwen 3"),
           ("LightOnOCR", "Light On O C R"), ("->", " to "), ("·", ","), ("/", " or ")]
 _ACRO = {"SOPs": "S O Ps", "SOP": "S O P", "SIE": "S I E", "OCR": "O C R", "PDFs": "P D Fs", "PDF": "P D F", "LLM": "L L M",
          "JSON": "Jason", "ID": "I D", "IDs": "I Ds"}
@@ -382,8 +382,8 @@ def narrate_case(case: str, f: Facts, short: bool = False) -> str:
 
 
 def narrate_intro(mode: str, short: bool = False) -> str:
-    base = ("GaadiDesk turns a fleet portal's WhatsApp support group into checked decisions." if short else
-            "GaadiDesk turns a fleet portal's WhatsApp support group, in Hinglish, Hindi and English, with screenshots, "
+    base = ("Vektor.ai turns a fleet portal's WhatsApp support group into checked decisions." if short else
+            "Vektor.ai turns a fleet portal's WhatsApp support group, in Hinglish, Hindi and English, with screenshots, "
             "PDFs and voice notes, into checked decisions.")
     tail = (" Every model call here is a live call to Superlinked's SIE." if mode == "live"
             else " This is an offline test run with a fake SIE, not a live recording.")

@@ -1,6 +1,6 @@
 # Evaluation
 
-This page is the full evaluation write-up for GaadiDesk: what each run is, how the labels were made, the blind held-out set and its result, the development-set results, cost and latency, how to reproduce each number, and the caveats.
+This page is the full evaluation write-up for Vektor.ai: what each run is, how the labels were made, the blind held-out set and its result, the development-set results, cost and latency, how to reproduce each number, and the caveats.
 
 Every number below is copied from a file under `eval/results/` or `samples/`, or printed by an offline script. The file is named next to the number or in the section's Sources line. Percentages come with k/n; CI is the Wilson 95% interval. Development-set numbers come from the 60 messages the rules and prompts were tuned on, so they are optimistic for new traffic.
 
@@ -117,7 +117,7 @@ Sources: `samples/eval_holdout.json`, `samples/eval_holdout.labels.json`.
 
 ### Full system and one LLM call
 
-"Full" is the live GaadiDesk pipeline. "LLM alone" is one chat call per message to `Qwen/Qwen3.8-27B-FP8`, the planner model, with the planner's parameters (max_completion_tokens 1500, temperature 0.1). It reads the text the full arm produced at ingest (typed text, captions, OCR, PDF text and voice transcripts, with the regex PII mask), the sender's name and role and the quoted message. It decides kind, module, action, ids, SOP and reply in one JSON object. It has no portal lookup, matcher, portal-state rules, rule table, reranker or reply guard.
+"Full" is the live Vektor.ai pipeline. "LLM alone" is one chat call per message to `Qwen/Qwen3.8-27B-FP8`, the planner model, with the planner's parameters (max_completion_tokens 1500, temperature 0.1). It reads the text the full arm produced at ingest (typed text, captions, OCR, PDF text and voice transcripts, with the regex PII mask), the sender's name and role and the quoted message. It decides kind, module, action, ids, SOP and reply in one JSON object. It has no portal lookup, matcher, portal-state rules, rule table, reranker or reply guard.
 
 | Measure | Full system | LLM alone |
 |---|---|---|
@@ -461,6 +461,37 @@ Right before the held-out run (9 Dec 00:17 IST), the sha1 of every file under `a
 The held-out messages cannot reach this code. None of the 40 quotes another message (`reply_to` is null on all 40), all 40 senders are field agents, and none names an `act_` id. Without a quoted message or an `act_` id, `_pending_for` (`app/agent/pipeline.py:253`) finds no hold, and `_approval_path` (`app/agent/pipeline.py:168`) hands the message to the normal pipeline. A media message never enters that path. The fix therefore cannot change any held-out decision. The same is true of the development set: its two quoting messages (e26, e31) have no approve or reject word and quote reports, not holds.
 
 Sources: `eval/results/{final_r1,final,holdout}/full.json` (`config`), `eval/report.py`, `eval/run_eval.py`, `samples/eval_holdout.json`, `samples/eval_main.json`, `app/agent/pipeline.py`, `app/policy/approval_intent.py`.
+
+## Future AGI tracing and evals
+
+Both are optional. With `FI_API_KEY` and `FI_SECRET_KEY` unset (the default, see `.env.example`), the agent, `make eval` and the tests behave exactly as before. The test suite blanks both keys (`tests/conftest.py`), so `make check` never sends anything.
+
+### Tracing
+
+With both keys set, `make dev` and `eval/run_eval.py` export one trace per incident to the Future AGI project `FI_PROJECT_NAME` (default `gaadidesk`, project type Observe). The source is the local trace that already exists (`app/agent/trace.py`), so the pipeline has no new hooks: `app/obs/fi_trace.py` subclasses `Tracer`, keeps each `TraceEvent` per incident, and after `Pipeline.process` exports:
+
+- a root span `incident` (kind AGENT) with `session.id` = incident id, language, action, rule id, risk tier, total SIE credits, number of SIE calls, the masked message as input and the reply as output;
+- one child span per local step and per SIE call, with the event's own start and end time. Kinds: `llm.plan` is LLM; `guard` is GUARDRAIL; `sie.encode*` is EMBEDDING; `sie.score` is RERANKER; OCR, speech, PDF, extraction, classification, match, portal lookup and ticketing are TOOL; the rest (normalise, lang, redact, rules, hold, approval) are CHAIN. Attributes: `gen_ai.request.model`, `gen_ai.provider.name`, credits, latency, status, error, the masked input and output summaries, and the step's scores under `gaadidesk.scores.*`.
+
+Only masked text leaves the process: summaries are masked by `Tracer`, and every string attribute is masked again before export (the app's masker plus a stricter pattern for 12-digit numbers and mobiles written with a space). Export goes through the SDK's batch processor; any tracing error is logged as a warning and the decision goes on. The provider is flushed on app shutdown and at the end of an eval run.
+
+### Evals
+
+`make fi-evals` scores the replies saved in `eval/results/final/full.json` (the development set). It does not run the agent and makes no SIE call. For each of the 55 items with a reply, it builds a context from what the agent had: the SOP passages it cited (or the retrieved ones when none was cited), recognised error codes, plate and ID match results, the Fleet Portal snapshot and the masked message. It then calls `fi.evals.evaluate` and writes `eval/results/final/fi_evals.json` and `fi_evals.md` (per-item score and reason, pass rate overall, per language and per action).
+
+| Mode | Command | Evals | Needs |
+|---|---|---|---|
+| Local (default) | `make fi-evals` | `faithfulness`: are the reply's claims supported by the context | nothing; free |
+| Hosted | `... eval/fi_evals.py --run final --model turing_flash` | `context_adherence` (reply stays within the context), `groundedness` (reply grounded in the context), `detect_hallucination` (fabricated facts) | FI keys; about 3 calls per reply, $1 per 1,000 Turing Flash calls |
+| Dashboard | add `--trace` | the same results as EVALUATOR spans, `session.id` = incident id | FI keys |
+
+An eval the SDK could not score (for example a rejected input, which comes back as score 0.0 with status "completed") is counted as an error, not a fail.
+
+`ai-evaluation` needs `fastuuid`, which has no Python 3.15 wheel, so it sits in the opt-in `fi-evals` dependency group and `make fi-evals` runs it in a separate Python 3.14 environment (`.venv-fi-evals`, git-ignored). The full hosted command is `UV_PROJECT_ENVIRONMENT=.venv-fi-evals uv run --python 3.14 --group fi-evals python eval/fi_evals.py --run final --model turing_flash`.
+
+**Local result, development set (19 Dec):** `faithfulness` passed 8/55 (14.5%), mean score 0.36 (en 1/8, hi-Latn 6/43, hi-Deva 1/4; `reply_sop` 7/20, `raise_ticket` 0/20, `ask_clarification` 0/9, `hold_for_approval` 1/6). **This is not a hallucination rate.** Without the `[nli]` extra the local metric is a word-overlap heuristic: Hinglish and Devanagari replies overlap little with English SOP text; ticket and hold replies name IDs created after the evidence was gathered; and the heuristic calls a claim contradicted whenever it overlaps the context well and the context contains a negation word the claim lacks, so a sentence copied word for word from a cited SOP passage scored 0/1 supported. Use the hosted judges for the hallucination claim. Source: `eval/results/final/fi_evals.md`.
+
+`--run holdout` scores the saved held-out replies for the report only. Held-out results must never be used to justify a code change.
 
 ## Caveats
 

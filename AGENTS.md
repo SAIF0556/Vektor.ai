@@ -1,7 +1,8 @@
-# AGENTS.md: GaadiDesk
+# AGENTS.md: Vektor.ai
 
 WhatsApp support-triage agent for "the fleet company" and its "Fleet Portal". NEVER write, guess or search for the real
-company name. Hackathon: Infer-a-thon Track 1, due 7 Dec 2026. The build spec is the authority for behaviour; the frozen
+company name. Hackathon: Future AGI Hacks, Track 04 (Customer support), due 7 Jan 2027, 11:59 PM IST; plan in
+`docs/plans/2026-12-17-future-agi-hacks-submission.md`. The build spec is the authority for behaviour; the frozen
 signatures are in `docs/interfaces.md`; contracts in `app/contracts/`.
 
 ## Commands

@@ -1,5 +1,5 @@
 .PHONY: seed dev check test lint live schemas
-.PHONY: help warmup demo replay eval holdout holdout-verify baseline baseline-holdout ladder record export ui
+.PHONY: help warmup demo replay eval holdout holdout-verify baseline baseline-holdout ladder record export ui fi-evals
 seed: ## Seed the mock Fleet Portal and ticketing DBs (plain `make` runs this)
 	uv run python -m mocks.data.seed
 dev: ## Run the stack: simulator :8090, agent :8000, mocks :8100
@@ -46,3 +46,7 @@ export: ## Export the recorded demo run to samples/demo_run (DB from docs/media/
 	uv run python scripts/export_demo_run.py --db "$(DB)" --out samples/demo_run
 ui: ## Browser smoke test of dashboard + simulator (SIE_FAKE=1; needs Playwright Chromium)
 	SIE_FAKE=1 uv run pytest -m ui -q tests/ui
+# ai-evaluation needs fastuuid (via litellm), which has no Python 3.15 wheel, so it lives in the opt-in `fi-evals` group
+# and runs in its own Python 3.14 env (.venv-fi-evals, git-ignored). The main .venv is untouched.
+fi-evals: ## Future AGI evals on the saved development-set replies (local faithfulness; no agent run, no SIE call)
+	UV_PROJECT_ENVIRONMENT=.venv-fi-evals uv run --python 3.14 --group fi-evals python eval/fi_evals.py --run final

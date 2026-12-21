@@ -1,4 +1,6 @@
-# GaadiDesk demo: script and timeline
+# Vektor.ai demo: script and timeline
+
+> Note: this is the script of the original recording (9 Dec 2026), made before the Future AGI Hacks submission. The 2-3 minute script for that event is `docs/media/demo-script-future-agi.md`. The narration below is unchanged.
 
 Recorded 2026-12-09T00:56:43+05:30 with `uv run python scripts/record_demo.py --out docs/media --keep-state --warmup` (live SIE calls). Video: `gaadidesk-demo.mp4`, 2:58. The chat and dashboard are the real stack; long waits between messages are compressed (raw 11:31). Captions and narration were written after the run from its decision records, so they say only what happened.
 
@@ -21,7 +23,7 @@ Recorded 2026-12-09T00:56:43+05:30 with `uv run python scripts/record_demo.py --
 
 | Time | Segment | Caption / result on screen | Narration |
 |---|---|---|---|
-| 0:00-0:10 | Intro | Intro | GaadiDesk turns a fleet portal's WhatsApp support group into checked decisions. Every model call here is a live call to Superlinked's SIE. |
+| 0:00-0:10 | Intro | Intro | Vektor.ai turns a fleet portal's WhatsApp support group into checked decisions. Every model call here is a live call to Superlinked's SIE. |
 | 0:10-0:29 | D1 | Hinglish text, then a screenshot of the error 5 s later (scenario time) / Result: R08_BUG_TICKET · raise_ticket · MH01EW6115 matched 1.00 · PA-0142 (pod-allocation) | Ravi sends a Hinglish text and a screenshot. OCR reads ASN-409, MH01EW6115 matches at 1.00 and the portal still maps it to an inactive driver. Rule R08 opens ticket PA-0142 for pod-allocation. |
 | 0:29-0:44 | D2 | Devanagari text plus a vehicle-card screenshot with a messy plate / Result: R08_BUG_TICKET · raise_ticket · MH04GH88I2 -> MH04GH8812 matched 0.97 · TH-0142 (pod-triage-humans) | Sunita sends a Hindi (Devanagari) text and a screenshot. The matcher corrects the OCR reading to MH04GH8812 at 0.97. Rule R08 opens ticket TH-0142. |
 | 0:44-1:02 | D3 | Blank screenshot with no ID; later a voice note answers the bot / Result: R01_NO_ENTITY · ask_clarification / Result: R08_BUG_TICKET · raise_ticket · DL01CAB2234 matched 1.00 · PA-0143 (pod-allocation) | Imran sends a screenshot with no ID, so rule R01 asks one question instead of guessing. Imran answers with a voice note: DL01CAB2234 matches at 1.00 and rule R08 opens ticket PA-0143. |
@@ -39,7 +41,7 @@ Recorded 2026-12-09T00:56:43+05:30 with `uv run python scripts/record_demo.py --
 
 ## Narration only (for a human re-record)
 
-**0:00 Intro.** GaadiDesk turns a fleet portal's WhatsApp support group into checked decisions. Every model call here is a live call to Superlinked's SIE.
+**0:00 Intro.** Vektor.ai turns a fleet portal's WhatsApp support group into checked decisions. Every model call here is a live call to Superlinked's SIE.
 
 **0:10 D1.** Ravi sends a Hinglish text and a screenshot. OCR reads ASN-409, MH01EW6115 matches at 1.00 and the portal still maps it to an inactive driver. Rule R08 opens ticket PA-0142 for pod-allocation.
 

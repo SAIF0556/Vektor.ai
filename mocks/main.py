@@ -21,7 +21,7 @@ def create_app(portal_db: str | None = None, ticketing_db: str | None = None, *,
         portal.close()
         portal = seed_portal(portal_path)  # first run without `make seed`
     tickets = TicketStore(ticketing_path)
-    app = FastAPI(title="GaadiDesk mocks (Fleet Portal + ticketing)")
+    app = FastAPI(title="Vektor.ai mocks (Fleet Portal + ticketing)")
     app.state.portal, app.state.tickets = portal, tickets
     app.include_router(make_portal_router(portal))
     app.include_router(make_ticketing_router(tickets))

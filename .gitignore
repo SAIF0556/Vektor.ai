@@ -17,3 +17,10 @@ logs/
 # the raw frames of a take are about 850 MB. Commit docs/media's video, script, timeline and screenshots only.
 docs/media/state/
 docs/media/raw/
+
+# Event files: participant pass (name and number) and the organiser guide. Keep local only.
+doomsday-pass-*.png
+participant-guide.pdf
+
+# Separate Python 3.14 env for `make fi-evals` (ai-evaluation needs fastuuid, which has no Python 3.15 wheel)
+.venv-fi-evals/

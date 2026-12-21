@@ -1,4 +1,4 @@
-"""Render the GaadiDesk architecture diagrams with a headless Chromium (Playwright) and Mermaid 11 from jsDelivr.
+"""Render the Vektor.ai architecture diagrams with a headless Chromium (Playwright) and Mermaid 11 from jsDelivr.
 
     uv run python docs/diagrams/render.py                       # everything below
     uv run python docs/diagrams/render.py architecture.mmd      # -> architecture.svg + architecture.png

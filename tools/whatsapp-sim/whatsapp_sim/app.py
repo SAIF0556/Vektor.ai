@@ -1,4 +1,4 @@
-"""whatsapp_sim: a stand-in WhatsApp Cloud API simulator (GaadiDesk's own; the original is not on this machine).
+"""whatsapp_sim: a stand-in WhatsApp Cloud API simulator (Vektor.ai's own; the original is not on this machine).
 
 It plays both sides of the Cloud API:
 - sends Cloud-API-shaped webhooks, signed with X-Hub-Signature-256 = sha256=HMAC(APP_SECRET, raw body), to AGENT_WEBHOOK_URL;
@@ -440,7 +440,7 @@ def create_app(*, webhook_url: str | None = None, app_secret: str | None = None,
         mtype = body.get("type", "text")
         to = body.get("to", sim.chat["id"])
         rec: dict[str, Any] = {"seq": len(sim.messages) + 1, "wamid": f"wamid.SIM.OUT.{sim.next_id('o')}", "from": "bot",
-                               "name": "GaadiDesk", "type": mtype, "text": None, "caption": None, "filename": None,
+                               "name": "Vektor.ai", "type": mtype, "text": None, "caption": None, "filename": None,
                                "reply_to": (body.get("context") or {}).get("message_id"), "ts": int(time.time()), "statuses": [],
                                "to": to}
         if mtype == "text":
